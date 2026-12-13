@@ -2,7 +2,7 @@
 
 Request and response details for linked sessions, test capture, gameplay events, rewards and trusted game servers.
 
-This protocol is used by the [Web preview](/docs/web/) and [Unity SDK](/docs/unity/). Use the supplied HTTPS API origin plus each path below. Send JSON bodies with `Content-Type: application/json`. Times use RFC 3339.
+This protocol is used by the [Web preview](/docs/web/), [Unity SDK](/docs/unity/) and [Godot SDK](/docs/godot/). The [Roblox Studio SDK](/docs/roblox/) uses its Test Capture routes. Use the supplied HTTPS API origin plus each path below. Send JSON bodies with `Content-Type: application/json`. Times use RFC 3339.
 
 ## Authentication and transport
 

@@ -1,10 +1,10 @@
 # Play.Earn SDKs
 
-> Use the Web partner preview or the public Unity SDK with your assigned API URL and publishable test key. Keep secrets out of client code and prompts. Stop before any live operation.
+> Use the Web partner preview or a public Unity, Godot or Roblox Studio SDK with your assigned API URL and publishable test key. Keep secrets out of client code and prompts. Stop before any live operation.
 
 ## Agent resources
 
-- [Play.Earn SDK skill](/docs/skills/playearn-sdk/SKILL.md): A reusable workflow for integrating and testing either SDK.
+- [Play.Earn SDK skill](/docs/skills/playearn-sdk/SKILL.md): A reusable workflow for integrating and testing the Web and Unity SDKs.
 - [Documentation index](/docs/llms.txt): Each guide with a short description.
 
 # [Play.Earn SDKs](/docs/)
@@ -17,7 +17,7 @@ Connect an existing game action to a Play.Earn account and verify an award in St
 
 | I want to | Start here |
 | --- | --- |
-| Install the SDK and send my first captured event | [Web and Three.js quickstart](/docs/web/) or [Unity install and download](/docs/unity/#add-the-package) |
+| Install the SDK and send my first captured event | [Web and Three.js](/docs/web/) · [Unity](/docs/unity/#add-the-package) · [Godot](/docs/godot/#install-the-addon) · [Roblox Studio](/docs/roblox/#install-the-model) |
 | Run an example before touching my game code | [Browser example](/docs/web/example/) or [Unity scene example](/docs/unity/example/) |
 | Add a sign-in button and link a player | [Link a player](/docs/integration/player-link/) |
 | Turn an event into a quest and verify a reward | [Quest walkthrough](/docs/integration/quests/) |
@@ -28,15 +28,14 @@ Working with a coding agent? [Start with a Web or Unity prompt](/docs/agents/) o
 
 ## Choose your SDK
 
-The Unity SDK is available on GitHub. The Web SDK is a partner preview. Ask your Play.Earn contact for the Web package and your assigned API base URL.
+Unity, Godot and Roblox Studio packages are available on GitHub under MIT. Ask your Play.Earn contact for a Web preview archive and your assigned API base URL.
 
-| | Web | Unity |
+| SDK | Install | Supported gameplay integration |
 | --- | --- | --- |
-| Package | `@playearn/web` 0.1.0, local npm archive | `com.playearn.sdk`, tagged Git URL or release archive |
-| Access | Partner copy, marked UNLICENSED | Public MIT-licensed package |
-| Compatibility | JavaScript or TypeScript, ES modules, browser Fetch and Web Crypto | Unity 2021.3 or later per package manifest, C# and UnityWebRequest |
-| Delivery feedback | Per-event results from `flush()` | Event ID from `Track`, cumulative counters in `Stats` |
-| Start here | [Web guide](/docs/web/) · [Web API](/docs/web/reference/) | [Unity guide](/docs/unity/) · [Unity API](/docs/unity/reference/) |
+| Web and Three.js | [Partner npm archive](/docs/web/) | Browser JavaScript or TypeScript, Test Capture and linked players |
+| Unity | [Tagged Git URL or package archive](/docs/unity/#add-the-package) | Unity 2021.3 or later, Test Capture and linked players |
+| Godot | [GDScript addon ZIP](/docs/godot/#install-the-addon) | Godot 4.7, Test Capture and linked players |
+| Roblox Studio | [Studio model](/docs/roblox/#install-the-model) | Server-side Test Capture in Studio playtests |
 
 For a Unity WebGL build, use the Unity SDK inside the game. Test the actual player on each target. The Unity minimum version does not certify every platform or scripting backend.
 
@@ -48,9 +47,9 @@ Install the SDK for your game platform and get your assigned API base URL and th
 
 The environment comes from the key. The mode controls what the SDK does in that environment. **Capture** isolates test events. **Linked** requires player approval for earning. Both modes keep credentials in memory only. Capture also keeps queued events in memory only.
 
-In linked mode, both SDKs can save queued events and restore them for the same player. Web keeps the queue in memory unless you supply a custom store.
+In linked mode, Web, Unity and Godot can save queued events and restore them for the same player. Web keeps the queue in memory unless you supply a custom store.
 
-Both SDKs still default to **Legacy**, a guest flow for specially configured local fixtures.
+Web and Unity default to **Legacy**, a guest flow for specially configured local fixtures. Godot defaults to **Linked**. Roblox Studio supports **Capture**.
 
 See the [integration guide](/docs/integration/) for the shared flow and the [shared reference](/docs/reference/) for details across SDKs.
 
@@ -1006,6 +1005,98 @@ Use these calls after linking. Await the task and check the result's `Error` str
 
 Other service codes can pass through unchanged. See the [integration guide](/docs/integration/) and [shared reference](/docs/reference/).
 
+# [Godot quickstart](/docs/godot/)
+
+Install the GDScript addon, capture a gameplay event and connect a player.
+
+The Godot 4.7 SDK uses GDScript and Godot's built-in HTTP networking. Get your assigned API origin and a Studio **Test** publishable key from Play.Earn.
+
+## Install the addon
+
+[Download Godot SDK 0.1.0](https://github.com/piksi-world/playearn-godot-sdk/releases/download/v0.1.0/playearn-godot-0.1.0.zip) · [Release and checksum](https://github.com/piksi-world/playearn-godot-sdk/releases/tag/v0.1.0)
+
+1. Extract the ZIP and copy `addons/playearn/` into your Godot project.
+2. In **Project > Project Settings > Globals > Autoload**, add `res://addons/playearn/playearn.gd` with the name `PlayEarn`.
+
+To update, replace `addons/playearn/` with the folder from the new release and test your game. [All Godot releases](https://github.com/piksi-world/playearn-godot-sdk/releases)
+
+## Verify a gameplay event
+
+Start a Test Capture in the Play.Earn dashboard for your key's channel. Pass its one-use pairing code to your game's development setup.
+
+```gdscript
+func pair_playearn(code: String) -> Dictionary:
+	var started := await PlayEarn.start({
+		"api_base_url": "https://api.example.com",
+		"publishable_key": "pe_pk_test_REPLACE_ME",
+		"mode": "capture",
+	})
+	if not started.ok:
+		return started
+	return await PlayEarn.start_test_capture(code)
+
+func on_target_hit() -> void:
+	PlayEarn.track("target.hit", {"zone": "bullseye"})
+```
+
+Play the action and call `await PlayEarn.flush()`. Check the capture in the dashboard for the event and its properties. Close the local pairing with `PlayEarn.stop_test_capture()`. Captured events cannot earn rewards.
+
+## Turn on linked Points
+
+Start a fresh client with `mode: "linked"` and a Points channel key. Call `await PlayEarn.begin_sign_in()` and show the returned `value.code` and `value.verificationUrl`. Once the prompt is visible, call `await PlayEarn.complete_sign_in()` to wait for approval. Call `PlayEarn.cancel_sign_in()` to close a pending attempt.
+
+After the player approves, track the game action. Read rewards with `await PlayEarn.rewards()`. The Godot methods `spend_points(amount, idempotency_key, reason)`, `portal_link()` and `sign_out()` use the linked session. Test on the exported platform you intend to ship. Enable the `INTERNET` permission in Android exports.
+
+See [the HTTP reference](/docs/reference/http/) for the event envelope, reward values and trusted Coin event requirements.
+
+# [Roblox Studio quickstart](/docs/roblox/)
+
+Capture verified server gameplay from a Roblox Studio playtest.
+
+The Roblox SDK supports **Test Capture** during Studio playtests. Use it to inspect server gameplay events and preview quests in the Play.Earn dashboard.
+
+## Install the model
+
+[Download Roblox SDK 0.1.0](https://github.com/piksi-world/playearn-roblox-sdk/releases/download/v0.1.0/PlayEarn-0.1.0.rbxmx) · [Release and checksum](https://github.com/piksi-world/playearn-roblox-sdk/releases/tag/v0.1.0)
+
+1. In Explorer, right-click **ServerScriptService**, choose **Insert from File**, and select the model.
+2. Check that the `PlayEarn` ModuleScript is under `ServerScriptService`. Enable **Allow HTTP Requests** under **File > Experience Settings > Security**.
+3. Get your assigned API origin and a Studio **Test** publishable key from Play.Earn.
+
+To update, replace the installed `PlayEarn` ModuleScript and its children with the new model, then run a Studio playtest. [All Roblox releases](https://github.com/piksi-world/playearn-roblox-sdk/releases)
+
+## Verify a gameplay event
+
+Start a Test Capture in the dashboard for the same channel as your publishable key. In a server Script, pair with its one-use code.
+
+```luau
+local PlayEarn = require(game:GetService("ServerScriptService").PlayEarn)
+local capture, err = PlayEarn.new({
+	apiBaseUrl = "https://api.example.com",
+	publishableKey = "pe_pk_test_REPLACE_ME",
+})
+if not capture then
+	warn(err)
+	return
+end
+
+local paired = capture:startTestCapture("REPLACE_WITH_PAIRING_CODE")
+if not paired.ok then
+	warn(paired.code)
+	return
+end
+
+capture:track("target.hit", { zone = "bullseye" })
+local sent = capture:flush()
+if not sent.ok then
+	warn(sent.code)
+end
+```
+
+Verify the event and its properties under Test Capture. Then move `track` into the server gameplay callback that confirms the action. `stopTestCapture()` clears the local pairing and queue.
+
+The Studio preview stops at capture and quest inspection. Player-facing approval and rewards are unavailable in Roblox.
+
 # [Set up your game](/docs/integration/)
 
 Verify one gameplay event in Studio, then check that a linked player earns the expected reward.
@@ -1274,7 +1365,7 @@ A quest can credit a player before a payout includes their wallet. The portal ha
 
 Request and response details for linked sessions, test capture, gameplay events, rewards and trusted game servers.
 
-This protocol is used by the [Web preview](/docs/web/) and [Unity SDK](/docs/unity/). Use the supplied HTTPS API origin plus each path below. Send JSON bodies with `Content-Type: application/json`. Times use RFC 3339.
+This protocol is used by the [Web preview](/docs/web/), [Unity SDK](/docs/unity/) and [Godot SDK](/docs/godot/). The [Roblox Studio SDK](/docs/roblox/) uses its Test Capture routes. Use the supplied HTTPS API origin plus each path below. Send JSON bodies with `Content-Type: application/json`. Times use RFC 3339.
 
 ## Authentication and transport
 

@@ -1,10 +1,10 @@
 # Play.Earn SDKs
 
-> Use the Web partner preview or the public Unity SDK with your assigned API URL and publishable test key. Keep secrets out of client code and prompts. Stop before any live operation.
+> Use the Web partner preview or a public Unity, Godot or Roblox Studio SDK with your assigned API URL and publishable test key. Keep secrets out of client code and prompts. Stop before any live operation.
 
 ## Agent resources
 
-- [Play.Earn SDK skill](/docs/skills/playearn-sdk/SKILL.md): A reusable workflow for integrating and testing either SDK.
+- [Play.Earn SDK skill](/docs/skills/playearn-sdk/SKILL.md): A reusable workflow for integrating and testing the Web and Unity SDKs.
 - [Full documentation](/docs/llms-full.txt): All public guides and references in one Markdown file.
 
 ## Documentation
@@ -18,6 +18,8 @@
 - [Unity SDK guide](/docs/llms/unity.md): Install the Unity SDK, verify an event in Play Mode and link a player from your own UI.
 - [Run a Unity scene example](/docs/llms/unity/example.md): Approve a test player, track a level completion and read points from a single MonoBehaviour.
 - [Unity API reference](/docs/llms/unity/reference.md): Initialization, asynchronous results, counters and errors in the Unity SDK.
+- [Godot quickstart](/docs/llms/godot.md): Install the GDScript addon, capture a gameplay event and connect a player.
+- [Roblox Studio quickstart](/docs/llms/roblox.md): Capture verified server gameplay from a Roblox Studio playtest.
 - [Set up your game](/docs/llms/integration.md): Verify one gameplay event in Studio, then check that a linked player earns the expected reward.
 - [Link a player](/docs/llms/integration/player-link.md): Set access in Studio, let players approve their account, verify the first reward and recover a lost session.
 - [Turn a game event into a quest](/docs/llms/integration/quests.md): Capture a bullseye, preview a Points quest in Studio and verify that a linked player earns 10 points exactly once.

@@ -8,7 +8,7 @@ Connect an existing game action to a Play.Earn account and verify an award in St
 
 | I want to | Start here |
 | --- | --- |
-| Install the SDK and send my first captured event | [Web and Three.js quickstart](/docs/web/) or [Unity install and download](/docs/unity/#add-the-package) |
+| Install the SDK and send my first captured event | [Web and Three.js](/docs/web/) · [Unity](/docs/unity/#add-the-package) · [Godot](/docs/godot/#install-the-addon) · [Roblox Studio](/docs/roblox/#install-the-model) |
 | Run an example before touching my game code | [Browser example](/docs/web/example/) or [Unity scene example](/docs/unity/example/) |
 | Add a sign-in button and link a player | [Link a player](/docs/integration/player-link/) |
 | Turn an event into a quest and verify a reward | [Quest walkthrough](/docs/integration/quests/) |
@@ -19,15 +19,14 @@ Working with a coding agent? [Start with a Web or Unity prompt](/docs/agents/) o
 
 ## Choose your SDK
 
-The Unity SDK is available on GitHub. The Web SDK is a partner preview. Ask your Play.Earn contact for the Web package and your assigned API base URL.
+Unity, Godot and Roblox Studio packages are available on GitHub under MIT. Ask your Play.Earn contact for a Web preview archive and your assigned API base URL.
 
-| | Web | Unity |
+| SDK | Install | Supported gameplay integration |
 | --- | --- | --- |
-| Package | `@playearn/web` 0.1.0, local npm archive | `com.playearn.sdk`, tagged Git URL or release archive |
-| Access | Partner copy, marked UNLICENSED | Public MIT-licensed package |
-| Compatibility | JavaScript or TypeScript, ES modules, browser Fetch and Web Crypto | Unity 2021.3 or later per package manifest, C# and UnityWebRequest |
-| Delivery feedback | Per-event results from `flush()` | Event ID from `Track`, cumulative counters in `Stats` |
-| Start here | [Web guide](/docs/web/) · [Web API](/docs/web/reference/) | [Unity guide](/docs/unity/) · [Unity API](/docs/unity/reference/) |
+| Web and Three.js | [Partner npm archive](/docs/web/) | Browser JavaScript or TypeScript, Test Capture and linked players |
+| Unity | [Tagged Git URL or package archive](/docs/unity/#add-the-package) | Unity 2021.3 or later, Test Capture and linked players |
+| Godot | [GDScript addon ZIP](/docs/godot/#install-the-addon) | Godot 4.7, Test Capture and linked players |
+| Roblox Studio | [Studio model](/docs/roblox/#install-the-model) | Server-side Test Capture in Studio playtests |
 
 For a Unity WebGL build, use the Unity SDK inside the game. Test the actual player on each target. The Unity minimum version does not certify every platform or scripting backend.
 
@@ -39,8 +38,8 @@ Install the SDK for your game platform and get your assigned API base URL and th
 
 The environment comes from the key. The mode controls what the SDK does in that environment. **Capture** isolates test events. **Linked** requires player approval for earning. Both modes keep credentials in memory only. Capture also keeps queued events in memory only.
 
-In linked mode, both SDKs can save queued events and restore them for the same player. Web keeps the queue in memory unless you supply a custom store.
+In linked mode, Web, Unity and Godot can save queued events and restore them for the same player. Web keeps the queue in memory unless you supply a custom store.
 
-Both SDKs still default to **Legacy**, a guest flow for specially configured local fixtures.
+Web and Unity default to **Legacy**, a guest flow for specially configured local fixtures. Godot defaults to **Linked**. Roblox Studio supports **Capture**.
 
 See the [integration guide](/docs/integration/) for the shared flow and the [shared reference](/docs/reference/) for details across SDKs.
