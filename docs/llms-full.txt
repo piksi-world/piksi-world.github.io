@@ -1,0 +1,1500 @@
+# Play.Earn SDKs
+
+> Use the Web partner preview or the public Unity SDK with your assigned API URL and publishable test key. Keep secrets out of client code and prompts. Stop before any live operation.
+
+## Agent resources
+
+- [Play.Earn SDK skill](/docs/skills/playearn-sdk/SKILL.md): A reusable workflow for integrating and testing either SDK.
+- [Documentation index](/docs/llms.txt): Each guide with a short description.
+
+# [Play.Earn SDKs](/docs/)
+
+Connect a web or Unity game, verify gameplay events in Studio and show players what they earned.
+
+Connect an existing game action to a Play.Earn account and verify an award in Studio. The SDK provides event delivery and hosted account approval. Your game owns its gameplay, sign-in placement and reward display.
+
+## Start with your task
+
+| I want to | Start here |
+| --- | --- |
+| Install the SDK and send my first captured event | [Web and Three.js quickstart](/docs/web/) or [Unity install and download](/docs/unity/#add-the-package) |
+| Run an example before touching my game code | [Browser example](/docs/web/example/) or [Unity scene example](/docs/unity/example/) |
+| Add a sign-in button and link a player | [Link a player](/docs/integration/player-link/) |
+| Turn an event into a quest and verify a reward | [Quest walkthrough](/docs/integration/quests/) |
+| Look up a method, HTTP result or error | [SDK reference](/docs/reference/) or [Troubleshooting](/docs/integration/troubleshooting/) |
+| Check my build before release | [Release checklist](/docs/integration/release-checklist/) |
+
+Working with a coding agent? [Start with a Web or Unity prompt](/docs/agents/) or [install the Play.Earn skill](/docs/agents/skill/) for repeat sessions.
+
+## Choose your SDK
+
+The Unity SDK is available on GitHub. The Web SDK is a partner preview. Ask your Play.Earn contact for the Web package and your assigned API base URL.
+
+| | Web | Unity |
+| --- | --- | --- |
+| Package | `@playearn/web` 0.1.0, local npm archive | `com.playearn.sdk`, tagged Git URL or release archive |
+| Access | Partner copy, marked UNLICENSED | Public MIT-licensed package |
+| Compatibility | JavaScript or TypeScript, ES modules, browser Fetch and Web Crypto | Unity 2021.3 or later per package manifest, C# and UnityWebRequest |
+| Delivery feedback | Per-event results from `flush()` | Event ID from `Track`, cumulative counters in `Stats` |
+| Start here | [Web guide](/docs/web/) · [Web API](/docs/web/reference/) | [Unity guide](/docs/unity/) · [Unity API](/docs/unity/reference/) |
+
+For a Unity WebGL build, use the Unity SDK inside the game. Test the actual player on each target. The Unity minimum version does not certify every platform or scripting backend.
+
+## What you need from Play.Earn
+
+Install the SDK for your game platform and get your assigned API base URL and the publishable key for a Studio **Test** channel. Use a Points channel for the first reward check. If your game is invite-only, have the owner add the test player's verified email under **Players**. [Set up a game and channel](/docs/integration/)
+
+## Choose a mode explicitly
+
+The environment comes from the key. The mode controls what the SDK does in that environment. **Capture** isolates test events. **Linked** requires player approval for earning. Both modes keep credentials in memory only. Capture also keeps queued events in memory only.
+
+In linked mode, both SDKs can save queued events and restore them for the same player. Web keeps the queue in memory unless you supply a custom store.
+
+Both SDKs still default to **Legacy**, a guest flow for specially configured local fixtures.
+
+See the [integration guide](/docs/integration/) for the shared flow and the [shared reference](/docs/reference/) for details across SDKs.
+
+# [Build with an agent](/docs/agents/)
+
+Give your agent one gameplay action to instrument, then verify one event together in Studio.
+
+Start in **Test capture**. Your agent connects the SDK to an existing gameplay callback. You pair the game and check what reached Studio. Capture never credits a player.
+
+## Prepare the game
+
+1. **Get the SDK.** Follow the install steps in the [Web guide](/docs/web/) or [Unity guide](/docs/unity/). Ask your Play.Earn contact for your assigned HTTPS API base URL and the Web preview archive if applicable.
+2. **Choose the channel.** In Studio, open your game, select **Test**, then open **Keys**. Put the channel's publishable key (`pe_pk_test_...`) and assigned URL in local client settings. Tell the agent where to read those two settings. Keep passwords, secret keys, session tokens and whole environment files out of chat.
+3. **Pick one action.** Choose something you can trigger once, such as a bullseye. Agree on the event name and property types. For example, `target.hit` carries `zone` as text and `hits` as a number.
+
+Before adapting the examples to a real callback, your agent can run the [browser example](/docs/web/example/) or [Unity scene example](/docs/unity/example/) against the Test channel.
+
+## Give the agent a task
+
+Open the game project in your coding agent. [Install the skill](/docs/agents/skill/) or attach [SKILL.md](/docs/skills/playearn-sdk/SKILL.md) and the [full Markdown context](/docs/llms-full.txt). For a smaller context, use the [page index](/docs/llms.txt) to select the relevant guide and API reference. Copy one prompt and adapt the example action to your game.
+
+### Web prompt
+
+```text
+Connect one real gameplay action to Play.Earn Test capture in this Web game.
+Read /docs/skills/playearn-sdk/SKILL.md and the Web Markdown in /docs/llms-full.txt
+from the supplied docs or attachments. Follow project instructions.
+Check git status and the current diff. Preserve unrelated work.
+Find the package manager, startup code and actual hit callback.
+Use the supplied @playearn/web archive or build it from the provided
+checkout. Check for capture support. Use only the assigned apiBaseUrl
+and Test publishableKey from local settings.
+
+Start one PlayEarn client with mode "capture". Add a test-only field
+where I can enter the one-use code. Clear the field after use. Await sdk.startTestCapture(code).
+On one real hit, await sdk.track("target.hit", { zone, hits: 1 })
+with the actual zone string. Await sdk.flush() and show the result.
+Keep gameplay working if pairing fails. Check Studio before any retry.
+
+Run the project checks and exercise the game in a browser if available.
+Tell me when to pair locally and how to trigger one hit. Report changed
+files, checks, observed results and any pending Studio verification.
+Ask only for real blockers. Never request or paste secrets, log codes,
+use Live settings, commit, publish or deploy.
+```
+
+### Unity prompt
+
+```text
+Connect one gameplay action to Play.Earn Test capture in this Unity game.
+Read /docs/skills/playearn-sdk/SKILL.md and the Unity Markdown in /docs/llms-full.txt
+from the supplied docs or attachments. Follow project instructions.
+Check git status and the diff. Preserve unrelated scripts and scene edits.
+Find the startup scene, assembly references and actual hit callback.
+Install com.playearn.sdk from the tagged Git URL in the Unity guide or
+use its release archive. Check for capture support. Edit only outside Play Mode.
+
+Call PlayEarn.Init once with the Test publishable key, assigned ApiUrl
+and Mode = PlayEarnMode.Capture. Give me a test-only runtime code field.
+Await PlayEarn.StartTestCapture(code), clear the field and proceed
+only on null.
+On one real hit call PlayEarn.Track("target.hit", properties) with the
+actual zone string and numeric hits of 1. Check for a non-null event ID.
+Await PlayEarn.Flush(), check its error and compare PlayEarn.Stats.Accepted
+before and after the hit. Keep gameplay working if pairing fails.
+
+Check compilation and run in Play Mode if available. Tell me when to
+pair locally and how to trigger one hit. Report changed files, checks,
+observed results and any pending Studio verification. Ask only for real
+blockers. Never request or paste secrets, log codes, use Live settings,
+commit, publish or deploy.
+```
+
+## Verify one capture
+
+1. When the game is ready, open **Events → Test capture** in Studio. Select the same Test channel and choose **Start capture**. Enter the one-use code directly in the running game. Keep it out of the prompt and project files.
+2. Wait for pairing. Hit the bullseye once. Look for `accepted` on Web or an increase of one in Unity's accepted count.
+3. Expand the single `target.hit` row in Studio. Check **Accepted · Test**, `"zone": "bullseye"` and `"hits": 1`. A quoted `"1"` would be a string. Share only the result with your agent.
+4. After flushing and checking the row, end local capture and choose **Stop capture** in Studio. Stopping local capture discards queued events.
+
+## Resume a partial run
+
+Give the next session the changed paths, last successful step, SDK version and redacted error, if any. Have it inspect the current diff before continuing.
+
+- **No pairing.** Check the assigned URL, Test channel and capture mode. For an expired or used code, start a fresh run and enter the new code in the game.
+- **Empty flush or missing row.** Resume the Studio stream and clear filters. An automatic Web flush may have sent the event already. Check the run before triggering another hit.
+- **Two rows for one hit.** Check for duplicate callback subscriptions or clients. Retest once in a clean run.
+
+Use [Troubleshooting](/docs/integration/troubleshooting/) to follow a rejection or a connection failure.
+
+## Optional linked test
+
+To check earning, use a fresh session in linked mode with the same **Test** key. Choose a test quest that accepts SDK events. The player approves sign-in directly on Play.Earn. Read the starting balance, repeat the action after approval and flush. Under **Events → Live**, keep **Test** selected. Check the quest result and refresh rewards after processing. [Verify the reward](/docs/integration/#verify-the-reward) walks through a points example.
+
+Stop at Test. Review the diff and exclude pairing controls and debug output from release builds. The game owner handles launch approval, channel settings, budgets and deployment separately.
+
+# [Install the SDK skill](/docs/agents/skill/)
+
+Give your agent the Web and Unity integration steps for Test Capture, player sign-in and account linking.
+
+The [Play.Earn SDK skill](/docs/skills/playearn-sdk/SKILL.md) guides your agent through Test Capture and verified player sign-in in an existing Web or Unity game. Install the [Web preview](/docs/web/) or [Unity SDK](/docs/unity/) and get your assigned API URL.
+
+## Install in one project
+
+Download [SKILL.md](/docs/skills/playearn-sdk/SKILL.md) from this site or copy `packages/playearn-sdk/SKILL.md` from a local Play.Earn checkout. Save it as plain text in your Downloads folder and review it. Check that the file starts with `---` and includes `name: playearn-sdk`. Keep the header intact.
+
+Open a shell in the **game project root**. Pick one command block for your agent. These examples assume the file is in your Downloads folder. Adjust the source path if needed. If prompted to overwrite a copy, compare your local edits first.
+
+### Codex
+
+Use the [Codex project skills directory](https://developers.openai.com/codex/skills/).
+
+```bash
+mkdir -p .agents/skills/playearn-sdk
+cp -i "$HOME/Downloads/SKILL.md" .agents/skills/playearn-sdk/SKILL.md
+```
+
+### Claude Code
+
+Use the [Claude Code project skills directory](https://code.claude.com/docs/en/skills).
+
+```bash
+mkdir -p .claude/skills/playearn-sdk
+cp -i "$HOME/Downloads/SKILL.md" .claude/skills/playearn-sdk/SKILL.md
+```
+
+### Optional install from a local checkout
+
+If you already have a Play.Earn checkout, the [Skills CLI](https://github.com/vercel-labs/skills) can read the skill directory directly. Run this from the Play.Earn checkout root to list the available skill without installing it.
+
+```bash
+npx skills add ./packages/playearn-sdk --list
+```
+
+Expect one skill named `playearn-sdk`. To install into a separate game, switch to the game root and replace `/path/to/play-earn` with the absolute path to that checkout. Choose your agent and project scope if prompted.
+
+```bash
+npx skills add "/path/to/play-earn/packages/playearn-sdk"
+```
+
+## Check the installation
+
+Start a fresh session in the game root. Give the agent the URL of this docs site or attach the [full Markdown context](/docs/llms-full.txt). Try this read-only check.
+
+```text
+Load playearn-sdk and read the supplied Play.Earn SDK docs.
+Without editing files, identify the game runtime, the SDK package
+it needs and one existing gameplay callback we could verify in Test.
+Tell me which skill file you read. Do not print configuration values.
+```
+
+Check that the agent names the expected file and a callback that exists in your game. Continue with the [Web or Unity integration prompt](/docs/agents/).
+
+## Add player sign-in and account linking
+
+Put **Connect Play.Earn** wherever it fits your game, such as Settings or the first reward screen. Keep your existing game login. Play.Earn hosts email verification and account approval. The game displays the code and verification URL returned by the SDK, then checks for approval. The same flow works across hosts without a game-specific callback URL.
+
+Start with a **Test** publishable key for your channel and the assigned API base URL. Follow the [Web sign-in example](/docs/web/#connect-a-player) or the [Unity sign-in example](/docs/unity/#link-a-player). In Studio, use **Players** to configure invite-only access if needed and inspect linked players. Use **Events → Live** in the Test environment to verify the linked player's gameplay event and quest result.
+
+Give your agent a request like this after installing the preview package.
+
+```text
+Use playearn-sdk to add Connect Play.Earn to my game's Settings.
+Keep the existing game login and allow regular play while disconnected.
+Show the code and link for hosted approval. Handle pending, declined,
+and expired requests, then offer a retry or sign-out in my game UI.
+In Studio Test, verify one existing gameplay action after linking:
+show the linked player, the accepted event, and any quest reward.
+```
+
+## Use the skill without installing
+
+Attach [SKILL.md](/docs/skills/playearn-sdk/SKILL.md) and [llms-full.txt](/docs/llms-full.txt) directly to the conversation or paste their public text. For agents that can follow links, copy the full address of the [Markdown index](/docs/llms.txt) and the skill instead. Keep one-use codes, credentials and private project settings out of both files and chat.
+
+# [Web SDK guide](/docs/web/)
+
+Install the Web preview, send a target hit and add a player-controlled sign-in flow.
+
+[Run the plain browser example](/docs/web/example/) to try linked sign-in and event tracking with one repeatable action.
+
+## Install the preview
+
+Use the unpublished `@playearn/web` 0.1.0 archive with linked and capture support. Save the supplied archive as `vendor/playearn-web.tgz` in your game project. From the directory containing your game's `package.json`, run
+
+```bash
+npm install ./vendor/playearn-web.tgz
+```
+
+Use an ES module bundler and a browser with `fetch`, `AbortController`, `TextEncoder` and `crypto.getRandomValues`. The examples use TypeScript with DOM types. Serve the game over HTTPS and confirm the API allows your game's origin. Use the supplied API base URL without a version path. The SDK default is a placeholder.
+
+### Three.js projects
+
+Use the same `@playearn/web` package in your Three.js game. Install the preview archive from the folder that holds your game's `package.json`, then import `PlayEarn` from the browser code that initializes your game. Run your usual development and build commands in Node.js. The bundled game runs the SDK in the player's browser.
+
+To upgrade, install the new versioned preview archive and commit the updated `package.json` and lockfile. Rebuild your game and run [Test capture](#capture-your-first-event) before deploying it.
+
+### Optional build from source
+
+If you have a Play.Earn checkout with workspace dependencies installed, run these commands from its root.
+
+```bash
+mkdir -p .temp/scratch
+mise exec -- bun run --cwd=packages/sdk-web build
+(cd packages/sdk-web && mise exec -- bun pm pack --destination ../../.temp/scratch)
+```
+
+Copy `.temp/scratch/playearn-web-0.1.0.tgz` into your game's `vendor/` directory, rename it to `playearn-web.tgz` and run the install command above from your game project.
+
+## Capture your first event
+
+In Studio, select **Test**, copy the publishable key from **Keys**, then start a run under **Events → Test capture** for that channel. Put this function in a test module. Call it once from your pairing form with the key, API URL and code. Keep the code out of the build.
+
+```ts
+import { PlayEarn } from "@playearn/web"
+
+export async function captureHit(publishableKey: string, apiBaseUrl: string, code: string) {
+  const sdk = await PlayEarn.start({ publishableKey, apiBaseUrl, mode: "capture" })
+  try {
+    const runId = await sdk.startTestCapture(code)
+    await sdk.track("target.hit", { zone: "bullseye", hits: 1 })
+    const results = await sdk.flush()
+    console.table(results)
+    return runId
+  } finally {
+    await sdk.shutdown()
+    sdk.stopTestCapture()
+  }
+}
+```
+
+Look for `accepted` and expand `target.hit` in the selected Studio run. Expect **Accepted · Test**, `zone` equal to `bullseye` and numeric `hits`. If another flush sent the event first, the array can be empty. Check Studio before repeating the action. Choose **Stop capture** there to close the run. This one-shot test discards anything still queued at teardown.
+
+## Connect a player
+
+Start a fresh client with `mode: "linked"`. Keep it for the game session. Call the following function from your sign-in button. Pass a visible text element and an anchor that opens in a separate tab so the game stays loaded. The player follows the link, enters the displayed code, checks the game and approves. Keep the button disabled while waiting.
+
+```ts
+import { PlayEarn, PlayEarnError } from "@playearn/web"
+
+export async function connect(sdk: PlayEarn, label: HTMLElement, link: HTMLAnchorElement) {
+  const request = await sdk.beginSignIn()
+  label.textContent = request.code
+  link.href = request.verificationUrl
+  link.textContent = "Open Play.Earn"
+  link.target = "_blank"
+  link.rel = "noopener"
+  const expires = Date.parse(request.expiresAt)
+  let delay = request.intervalSeconds * 1000
+  while (Date.now() + delay < expires) {
+    await new Promise<void>((resolve) => setTimeout(resolve, delay))
+    if (Date.now() >= expires) break
+    try {
+      return await sdk.completeSignIn()
+    } catch (error) {
+      if (!(error instanceof PlayEarnError)) throw error
+      if (error.code === "rate_limited") delay *= 2
+      else if (error.code !== "authorization_pending") throw error
+    }
+  }
+  throw new Error("Sign-in expired")
+}
+```
+
+On success, the function returns the player ID. Hide the code and link when the flow ends. Catch failures at the UI boundary and let the player choose whether to retry. Allow ordinary gameplay while disconnected. The SDK ignores events before linking.
+
+## Track real hits and show rewards
+
+Create your linked client once with `await PlayEarn.start({ publishableKey, apiBaseUrl, mode: "linked" })` inside your async startup function. Pass that same client to `connect` and to these handlers after approval.
+
+```ts
+import type { PlayEarn } from "@playearn/web"
+
+export function onTargetHit(sdk: PlayEarn, zone: string, hits: number) {
+  return sdk.track("target.hit", { zone, hits })
+}
+
+export async function finishRound(sdk: PlayEarn) {
+  const results = await sdk.flush()
+  const rewards = await sdk.player.rewards()
+  return { results, amount: rewards.mode === "points" ? rewards.points : rewards.claimable }
+}
+
+export async function buySkin(sdk: PlayEarn, orderId: string) {
+  return sdk.player.spendPoints("50", { reason: "shop.skin", idempotencyKey: orderId })
+}
+```
+
+Check **Events → Live** for the hit and quest result. Rewards can lag behind ingestion. Refresh the balance when the player opens the shop. Offer `buySkin` only on points channels. Save one order ID per purchase, reuse it across retries and fulfill that order once even if the response says `duplicate`.
+
+## End the session
+
+Stop gameplay callbacks and await `sdk.flush()` while the page is active. Handle retries before discarding the client. For explicit logout, await `sdk.signOut()` after polling ends. Use `await sdk.shutdown()` in teardown to remove listeners and the timer.
+
+A reload requires fresh approval and loses unsent events by default. To recover them after the same player signs in again, supply a persistent [storage adapter](/docs/web/reference/#storage-and-recovery). Explicit logout discards the saved queue.
+
+See the [Web API](/docs/web/reference/), [shared integration guide](/docs/integration/) and [shared reference](/docs/reference/).
+
+# [Run a browser example](/docs/web/example/)
+
+Connect a test player and send a level-completion event from a plain browser page.
+
+Build a page that signs a player in, sends one event and reads their points balance. The page uses browser controls and TypeScript, so the handler also works in a three.js or other browser game.
+
+## Before you run it
+
+- [Install the Web preview](/docs/web/#install-the-preview) in a TypeScript project that bundles browser modules.
+- In Studio, choose a **Points** channel in **Test**. Copy its publishable key and use the API base URL supplied by Play.Earn. If the game is invite-only, the owner adds your verified email under **Players**.
+- For a reward check, create a Test quest for `level.completed`. Set `levelId` to equal `tutorial`, accept game events, award 10 points, and limit it to one award per player. Give the quest a budget of at least 10 points. Use a player who has yet to earn this quest. [Quest setup and verification](/docs/integration/quests/)
+
+## Add the page
+
+Replace both configuration placeholders in the TypeScript file before starting your development server.
+
+`index.html`
+
+```html
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Play.Earn level example</title>
+  </head>
+  <body>
+    <main>
+      <h1>Level example</h1>
+      <p id="status" role="status"></p>
+      <p id="approval" hidden>
+        Code <strong id="code"></strong>
+        <a id="verify" target="_blank" rel="noopener">Approve in Play.Earn</a>
+      </p>
+      <button id="connect" disabled>Connect Play.Earn</button>
+      <button id="finish" disabled>Complete the tutorial</button>
+      <button id="balance" disabled>Refresh points</button>
+      <button id="sign-out" disabled>Sign out</button>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
+```
+
+`src/main.ts`
+
+```ts
+import { PlayEarn, PlayEarnError } from "@playearn/web"
+
+const status = document.querySelector<HTMLElement>("#status")!
+const approval = document.querySelector<HTMLElement>("#approval")!
+const code = document.querySelector<HTMLElement>("#code")!
+const verify = document.querySelector<HTMLAnchorElement>("#verify")!
+const connect = document.querySelector<HTMLButtonElement>("#connect")!
+const finish = document.querySelector<HTMLButtonElement>("#finish")!
+const balance = document.querySelector<HTMLButtonElement>("#balance")!
+const signOut = document.querySelector<HTMLButtonElement>("#sign-out")!
+
+async function main() {
+  const sdk = await PlayEarn.start({
+    publishableKey: "pe_pk_test_REPLACE_ME",
+    apiBaseUrl: "https://api.example.com",
+    mode: "linked",
+  })
+
+  function syncButtons() {
+    const linked = Boolean(sdk.playerId)
+    connect.disabled = linked
+    finish.disabled = false
+    balance.disabled = !linked
+    signOut.disabled = !linked
+  }
+
+  async function perform(work: () => Promise<void>) {
+    connect.disabled = finish.disabled = balance.disabled = signOut.disabled = true
+    try {
+      await work()
+    } catch (error) {
+      status.textContent = error instanceof PlayEarnError
+        ? `Play.Earn: ${error.code}`
+        : "Play.Earn is unavailable. Try again."
+    } finally {
+      syncButtons()
+    }
+  }
+
+  connect.onclick = () => void perform(async () => {
+    finish.disabled = false
+    const request = await sdk.beginSignIn()
+    code.textContent = request.code
+    verify.href = request.verificationUrl
+    approval.hidden = false
+    status.textContent = "Approve this game in Play.Earn."
+    let delay = request.intervalSeconds * 1000
+    const deadline = Date.parse(request.expiresAt)
+
+    try {
+      while (Date.now() < deadline) {
+        await new Promise<void>((resolve) => setTimeout(resolve, delay))
+        if (Date.now() >= deadline) break
+        try {
+          await sdk.completeSignIn()
+          status.textContent = "Play.Earn connected."
+          return
+        } catch (error) {
+          if (!(error instanceof PlayEarnError)) throw error
+          if (error.code === "rate_limited") delay *= 2
+          else if (error.code !== "authorization_pending") throw error
+        }
+      }
+      status.textContent = "The code expired. Connect again for a new code."
+    } finally {
+      approval.hidden = true
+      code.textContent = ""
+      verify.removeAttribute("href")
+    }
+  })
+
+  finish.onclick = () => {
+    if (!sdk.playerId) {
+      status.textContent = "Tutorial completed without rewards."
+      return
+    }
+    void perform(async () => {
+      await sdk.track("level.completed", { levelId: "tutorial", stars: 3 })
+      const results = await sdk.flush()
+      status.textContent = results.length
+        ? results.map(({ status, reason }) => reason ? status + " (" + reason + ")" : status).join(", ")
+        : "Check the event in Studio."
+    })
+  }
+
+  balance.onclick = () => void perform(async () => {
+    const rewards = await sdk.player.rewards()
+    status.textContent = rewards.mode === "points"
+      ? `${rewards.points} points`
+      : "Select a Points channel for this example."
+  })
+
+  signOut.onclick = () => void perform(async () => {
+    await sdk.signOut()
+    status.textContent = "Signed out of Play.Earn."
+  })
+
+  status.textContent = "Play locally or connect to earn."
+  syncButtons()
+}
+
+void main().catch(() => {
+  status.textContent = "Check the Play.Earn publishable key and API URL."
+})
+```
+
+## Verify the result
+
+1. Choose **Complete the tutorial** before signing in. The page reports a local completion. In Studio's **Test** environment, **Events → Live** receives no event from that click.
+2. Choose **Connect Play.Earn**, follow the link and approve the displayed code with your test account. Wait for **Play.Earn connected**. Choose **Refresh points** to read your starting balance.
+3. Complete the tutorial once. In **Events → Live**, find `level.completed` with `levelId: "tutorial"` and numeric `stars: 3`. Wait for the quest to credit 10 points, then refresh the balance. Complete the tutorial again. The event can be accepted again while the per-player quest limit keeps the balance at starting points plus 10.
+4. Sign out and complete the tutorial again. The action still works in the page. A different account must complete its own approval to earn.
+
+In your game, replace the tutorial button with the callback that records a completed level. Keep a single SDK client for the session. Stop callbacks and flush while the page is active before teardown. See [browser lifecycle and delivery](/docs/web/reference/#events-and-lifecycle) and [sign-in recovery](/docs/integration/player-link/#sign-out-disconnect-or-recover).
+
+# [Web API reference](/docs/web/reference/)
+
+Options, session methods, delivery results and player calls in the unpublished Web 0.1.0 development build.
+
+Import `PlayEarn` and `PlayEarnError` from `@playearn/web`. The examples below use `sdk` for the instance returned by `await PlayEarn.start(options)`. See the [Web guide](/docs/web/) for complete handlers.
+
+## PlayEarnOptions
+
+| Option | Default | Meaning |
+| --- | --- | --- |
+| `publishableKey` | Required | Game, environment and channel key beginning with `pe_pk_`. |
+| `apiBaseUrl` | `DEFAULT_API_BASE_URL` | Placeholder. Always supply the assigned API base URL. |
+| `mode` | `"legacy"` | Choose `"linked"` for earning or `"capture"` for isolated test events. |
+| `flushAt` | 20 | Send threshold and batch size, clamped to 1 through 50. |
+| `flushIntervalMs` | 5000 | Periodic queue check in milliseconds. |
+| `maxQueue` | 500 | Waiting event limit. Overflow drops the oldest. |
+| `retryBaseMs`, `retryCapMs`, `maxAttempts` | 500, 30000, 8 | Exponential backoff with jitter, ceiling and attempt limit. A server retry hint can extend the wait. |
+| `platform`, `clientVersion` | `"web"`, `SDK_VERSION` | Client metadata. Keep the package version for normal use. |
+| `debug` | false | Console diagnostics including event data. Leave off in public builds. |
+| `fetch` | Global Fetch | Optional Fetch implementation. |
+| `storage` | Depends on mode | A `TokenStore` with synchronous `get`, `set` and `remove` methods. |
+
+Starting a linked or capture client checks the key prefix locally. Pairing or sign-in checks the key with the service.
+
+## Storage and recovery
+
+- **Linked** keeps credentials in memory. The event queue defaults to a per-client `MemoryStore`. Pass a persistent `storage` adapter to retain unsent events across reloads. After approval, `completeSignIn()` restores only events saved for the same publishable key and player ID.
+- **Capture** ignores `storage`. Reloading loses the capture session and queue.
+- **Legacy** uses `storage` for both session and queue. It defaults to `localStorage` with a memory fallback.
+
+The SDK schedules a save after tracking and saves before attempting to flush when the page hides. Saves are best effort and include any batch in flight. The SDK keeps the newest events that fit in 262,144 UTF-16 code units of serialized data.
+
+If a linked session refresh returns 401, the SDK tries to save unsent events and clears the active session and queue. Offer sign-in again on the same client to recover events from the default memory store. Calling `signOut()` at this point removes that saved queue.
+
+## Session methods
+
+| Call | Result after awaiting |
+| --- | --- |
+| `sdk.beginSignIn()` | `SignInRequest` with `code`, `verificationUrl`, `expiresAt` and `intervalSeconds`. The SDK holds the private polling credential. |
+| `sdk.completeSignIn()` | One poll. Returns the player ID string on approval. |
+| `sdk.signOut()` | Cancels pending sign-in, clears local linked state and removes the current saved queue before requesting revocation of an existing session. |
+| `sdk.startTestCapture(code)` | Pairs the capture client and returns a run ID string. |
+| `sdk.stopTestCapture()` | Synchronous. Clears the local capture credential and queue. Close the run separately in Studio. |
+
+Serialize session changes. Poll at the supplied interval until approval or expiry. Continue on `authorization_pending`, slow down on `rate_limited` and stop on other failures. A code expires after five minutes. Begin again only on player request.
+
+## Events and lifecycle
+
+- `sdk.track(name, properties?)` returns `Promise<void>`. Resolution alone gives no delivery information. A missing session, session change, disabled client or invalid payload can skip the event. Use a 1 to 100 character event name and a flat `EventProperties` object of strings, numbers, booleans or null within 8192 UTF-8 JSON bytes. Leave the object unchanged after tracking.
+- `sdk.queued` counts waiting events, excluding a batch in flight. The SDK also attempts a flush when the page hides or connectivity returns.
+- `await sdk.flush()` returns `EventResult[]` for that drain. Each has `id`, `status` and optional `reason`. `accepted` confirms ingestion, `duplicate` means already received, `rejected` is final and `retry` stays queued. Avoid tracking a second copy.
+- `sdk.setEnabled(false)` drops the queue and suppresses tracking. A request in flight can finish. `sdk.setEnabled(true)` resumes new events. This switch does not sign out the player.
+- `await sdk.shutdown()` removes listeners, stops the timer and tries a final flush. It swallows flush errors. Explicitly flush first when delivery matters.
+
+## Player methods
+
+Use `sdk.playerId` to check for a session. It returns `undefined` when signed out. Read `sdk.player.id` and `sdk.player.isGuest` only with a player session. Capture has no player. Keep session credentials out of logs and UI.
+
+| Awaited call | Return value |
+| --- | --- |
+| `sdk.player.rewards()` | `Rewards` with `isGuest` and `mode`. For `"points"`, read `points`. For `"token"`, read `earned`, `pending`, `claimable`, `withdrawn`, `decimals` and optional `nextPayoutAt`, `portalUrl`. Amounts are base-unit strings. |
+| `sdk.player.portalLink()` | `PortalLink` with `url` and `expiresAt`. Linked players get the portal route. The browser may ask for sign-in. |
+| `sdk.player.spendPoints(amount, options)` | `SpendResult` with `balance`, `debitId` and `duplicate`. Pass a positive whole amount as a string, bigint or safe integer. Supply `idempotencyKey` (1 to 100 characters) and optional `reason` (up to 100). |
+
+Only explicitly configured local guest fixtures use `sdk.player.startEmailUpgrade(email)` followed by `sdk.player.verifyEmailCode(code)`. Use hosted sign-in for partner builds.
+
+## Errors
+
+Catch `PlayEarnError` and inspect `code`, HTTP `status` and optional `traceId`. Status 0 covers local errors and network failures. Check the prefix for `invalid_key`, and mode and session timing for `invalid_session_state` or `no_session`.
+
+Requests time out after 30 seconds per attempt. Network failures, 408, 429 and 5xx can retry. Authenticated calls try a session refresh on 401. If the linked session is lost, prompt for sign-in again. A capture batch returning 401 ends local capture. On `sdk_upgrade_required` (426), update the preview package before restarting. For `insufficient_points`, refresh the balance and leave the purchase unfulfilled.
+
+See [integration](/docs/integration/) and the [shared reference](/docs/reference/).
+
+# [Unity SDK guide](/docs/unity/)
+
+Install the Unity SDK, verify an event in Play Mode and link a player from your own UI.
+
+[Run the single-scene Unity example](/docs/unity/example/) to try linked sign-in and event tracking with one repeatable action.
+
+## Add the package
+
+Use Unity 2021.3 or later.
+
+1. Open **Window → Package Manager** and select **+**.
+2. Choose **Add package from git URL** and enter the pinned URL below. This uses Git on your machine. To install from a file, choose **Add package from tarball** and select the downloaded `.tgz`.
+3. Check that **Play.Earn SDK** appears. The package declares the built-in UnityWebRequest module. If your scripts use an assembly definition, reference both `PlayEarn.Core` and `PlayEarn.Unity`.
+
+```text
+https://github.com/piksi-world/playearn-unity-sdk.git#v0.3.0
+```
+
+[Download Unity SDK 0.3.0](https://github.com/piksi-world/playearn-unity-sdk/releases/download/v0.3.0/com.playearn.sdk-0.3.0.tgz) · [Release notes and SHA-256 checksum](https://github.com/piksi-world/playearn-unity-sdk/releases/tag/v0.3.0)
+
+To update, choose a new version from the [release list](https://github.com/piksi-world/playearn-unity-sdk/releases). Change the tag in `Packages/manifest.json` and commit the updated manifest and `Packages/packages-lock.json`.
+
+Use the public API base URL supplied for your build. Use HTTPS on devices and for WebGL. For WebGL, confirm the API allows your game's origin and test in the target browser.
+
+### Optional build from source
+
+If you have a Play.Earn checkout, run this command from its root.
+
+```bash
+mise run pack:unity
+```
+
+In step 2 above, select `packages/sdk-unity/dist~/com.playearn.sdk.tgz` from the checkout.
+
+## Capture a hit in Play Mode
+
+In Studio, select **Test** and copy the channel's publishable key from **Keys**. Under **Events → Test capture**, select that same channel and choose **Start capture**.
+
+Create `TargetPreview.cs` and attach it to one active GameObject in your first scene. Enter the publishable key and API URL in the Inspector. Leave **Capture** checked. Enter Play Mode, then enter the one-use code in the on-screen field. Keep this control in a test scene only.
+
+```csharp
+using System.Collections.Generic;
+using PlayEarnSdk;
+using UnityEngine;
+
+public sealed class TargetPreview : MonoBehaviour
+{
+    [SerializeField] string publishableKey = "";
+    [SerializeField] string apiUrl = "";
+    [SerializeField] bool capture = true;
+    string code = "";
+    string status = "";
+    bool busy;
+
+    void Start()
+    {
+        PlayEarn.Init(publishableKey, new PlayEarnOptions
+        {
+            ApiUrl = apiUrl,
+            Mode = capture ? PlayEarnMode.Capture : PlayEarnMode.Linked
+        });
+    }
+
+    void OnGUI()
+    {
+        if (!capture) return;
+        GUILayout.Label(status);
+        if (busy) return;
+        code = GUILayout.TextField(code);
+        if (GUILayout.Button("Capture hit")) CaptureHit();
+    }
+
+    async void CaptureHit()
+    {
+        busy = true;
+        status = await PlayEarn.StartTestCapture(code);
+        if (status == null)
+        {
+            var id = PlayEarn.Track("target.hit", new Dictionary<string, object>
+            {
+                ["zone"] = "bullseye",
+                ["hits"] = 1
+            });
+            status = id == null ? "Event skipped" : await PlayEarn.Flush();
+            if (status == null) status = "Accepted hits: " + PlayEarn.Stats.Accepted;
+            PlayEarn.StopTestCapture();
+        }
+        code = "";
+        busy = false;
+    }
+}
+```
+
+Choose **Capture hit** once. On a fresh run, expect **Accepted hits: 1**. Expand `target.hit` in Studio and check **Accepted · Test**, `zone` and `hits`. Choose **Stop capture** in Studio. The sample ends local capture after the attempt, dropping any remaining queue. For another attempt, create a new run and code.
+
+## Link a player
+
+Exit Play Mode, uncheck **Capture** and start again. A second `Init` cannot change an active client's mode. Keep the initialization in your game's startup scene and replace the test controls with your own UI.
+
+Save this helper as `PlayerLink.cs`. After initialization, call `await PlayerLink.Connect(show)` from an async button handler. Supply an `Action<string, string>` named `show` that displays the code and verification URL. Let the player open the URL from a button or visit it on another device. They enter the code, verify the game and account, then approve. Allow only one sign-in attempt at a time.
+
+```csharp
+using System;
+using System.Threading.Tasks;
+using PlayEarnSdk;
+using UnityEngine;
+
+public static class PlayerLink
+{
+    public static async Task<string> Connect(Action<string, string> show)
+    {
+        var request = await PlayEarn.BeginSignIn();
+        if (request.Error != null) return request.Error;
+        show(request.Code, request.VerificationUrl);
+        var expiry = DateTimeOffset.Parse(request.ExpiresAt);
+        var delay = (float)request.IntervalSeconds;
+        while (DateTimeOffset.UtcNow < expiry)
+        {
+            var next = Time.realtimeSinceStartup + delay;
+            while (Time.realtimeSinceStartup < next) await Task.Yield();
+            if (DateTimeOffset.UtcNow >= expiry) break;
+            var error = await PlayEarn.CompleteSignIn();
+            if (error == null) return null;
+            if (error == "rate_limited") delay *= 2;
+            else if (error != "authorization_pending") return error;
+        }
+        return "expired";
+    }
+}
+```
+
+Run this helper on the Unity main thread and keep the UI alive during polling. Hide the code when it finishes. A null result means `PlayEarn.PlayerId` is ready. On decline or expiry, let the player continue without earning and offer another attempt. The SDK skips pre-approval hits.
+
+## Send gameplay events and spend points
+
+Use the same event name and property types in your real hit callback. Save these helpers as `TargetRewards.cs` and call them after linking.
+
+```csharp
+using System.Collections.Generic;
+using System.Threading.Tasks;
+using PlayEarnSdk;
+
+public static class TargetRewards
+{
+    public static string OnHit(string zone, int hits)
+    {
+        return PlayEarn.Track("target.hit", new Dictionary<string, object>
+        {
+            ["zone"] = zone,
+            ["hits"] = hits
+        });
+    }
+
+    public static async Task<string> BuySkin(string orderId)
+    {
+        var rewards = await PlayEarn.GetRewards();
+        if (rewards.Error != null) return rewards.Error;
+        if (rewards.Mode != "points") return "points_only";
+        var purchase = await PlayEarn.SpendPoints("50", "shop.skin", orderId);
+        return purchase.Error;
+    }
+}
+```
+
+At round end, await `PlayEarn.Flush()`. Check **Events → Live** in the selected environment for your hit and its quest outcome. Read `PlayEarn.GetRewards()` again after processing. Check `Error` first, then show `Points` for points or `Claimable` with `Decimals` for tokens.
+
+`BuySkin` returns null on success. `points_only` is a local UI result. Persist a unique order ID before each purchase and reuse it for retries. Deliver each order once, including when a previous response was lost.
+
+## Finish a session
+
+Flush while the game is still running. Resolve outstanding retries before calling `await PlayEarn.SignOut()` for explicit logout. Check its returned error code.
+
+On focus loss, pause and quit, the runner tries to save linked events to `PlayerPrefs` before flushing. After a restart, the same player must approve sign-in again to [recover saved events](/docs/unity/reference/#storage-and-recovery). Signing out while linked discards them. There is no public `Shutdown` call.
+
+See the [Unity API](/docs/unity/reference/), [integration guide](/docs/integration/) and [shared reference](/docs/reference/).
+
+# [Run a Unity scene example](/docs/unity/example/)
+
+Approve a test player, track a level completion and read points from a single MonoBehaviour.
+
+Use one scene and one component to verify account linking and event delivery. The example uses Unity's built-in controls. You can move its handlers to your own menu or UI after the test.
+
+## Before you run it
+
+- [Install the Unity SDK](/docs/unity/#add-the-package) in Unity 2021.3 or later. If you use an assembly definition, reference `PlayEarn.Core` and `PlayEarn.Unity`.
+- Use a **Points** channel in Studio's **Test** environment. Copy its publishable key and use the assigned API base URL. If the game is invite-only, have the owner add your verified email under **Players**.
+- For a reward check, set up a Test quest for `level.completed` with `levelId` equal to `tutorial`, minimum game trust, 10 points, and one award per player. Set the budget to at least 10 points. [Quest setup and verification](/docs/integration/quests/)
+
+## Add one component
+
+Save this as `PlayEarnLevelExample.cs`. Add it to an active GameObject in an empty scene and fill in **Publishable Key** and **API URL** in the Inspector. This should be the scene's only Play.Earn initialization. Enter Play Mode.
+
+```csharp
+using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+using PlayEarnSdk;
+using UnityEngine;
+
+public sealed class PlayEarnLevelExample : MonoBehaviour
+{
+    [SerializeField] private string publishableKey = "";
+    [SerializeField] private string apiUrl = "";
+    private string status = "Play locally or connect to earn.";
+    private PlayEarnSignIn approval;
+    private bool busy;
+
+    private void Start()
+    {
+        PlayEarn.Init(publishableKey, new PlayEarnOptions
+        {
+            ApiUrl = apiUrl,
+            Mode = PlayEarnMode.Linked
+        });
+    }
+
+    private void OnGUI()
+    {
+        GUILayout.Label(status);
+        if (approval != null)
+        {
+            GUILayout.Label("Code " + approval.Code);
+            if (GUILayout.Button("Approve in Play.Earn"))
+                Application.OpenURL(approval.VerificationUrl);
+        }
+
+        if ((!busy || PlayEarn.PlayerId == null) && GUILayout.Button("Complete the tutorial"))
+            CompleteTutorial();
+        if (busy) return;
+        if (PlayEarn.PlayerId == null && GUILayout.Button("Connect Play.Earn"))
+            Connect();
+        if (PlayEarn.PlayerId != null && GUILayout.Button("Refresh points"))
+            RefreshPoints();
+        if (PlayEarn.PlayerId != null && GUILayout.Button("Sign out"))
+            SignOut();
+    }
+
+    private async void Connect()
+    {
+        busy = true;
+        try
+        {
+            var request = await PlayEarn.BeginSignIn();
+            if (this == null) return;
+            if (request.Error != null)
+            {
+                status = request.Error;
+                return;
+            }
+
+            approval = request;
+            status = "Approve this game in Play.Earn.";
+            var deadline = DateTimeOffset.Parse(request.ExpiresAt);
+            float delay = request.IntervalSeconds;
+            while (this != null && DateTimeOffset.UtcNow < deadline)
+            {
+                float next = Time.realtimeSinceStartup + delay;
+                while (this != null && Time.realtimeSinceStartup < next &&
+                       DateTimeOffset.UtcNow < deadline)
+                    await Task.Yield();
+
+                if (this == null || DateTimeOffset.UtcNow >= deadline) break;
+                string error = await PlayEarn.CompleteSignIn();
+                if (error == null)
+                {
+                    status = "Play.Earn connected.";
+                    return;
+                }
+                if (error == "rate_limited") delay *= 2;
+                else if (error != "authorization_pending")
+                {
+                    status = error;
+                    return;
+                }
+            }
+
+            status = "The code expired. Connect again for a new code.";
+        }
+        finally
+        {
+            approval = null;
+            busy = false;
+        }
+    }
+
+    private async void CompleteTutorial()
+    {
+        if (PlayEarn.PlayerId == null)
+        {
+            status = "Tutorial completed without rewards.";
+            return;
+        }
+
+        busy = true;
+        try
+        {
+            string id = PlayEarn.Track("level.completed", new Dictionary<string, object>
+            {
+                ["levelId"] = "tutorial",
+                ["stars"] = 3
+            });
+            status = id == null ? "Event skipped." : (await PlayEarn.Flush() ?? "Check the event in Studio.");
+        }
+        finally { busy = false; }
+    }
+
+    private async void RefreshPoints()
+    {
+        busy = true;
+        try
+        {
+            var rewards = await PlayEarn.GetRewards();
+            status = rewards.Error ?? (rewards.Mode == "points"
+                ? rewards.Points + " points"
+                : "Select a Points channel for this example.");
+        }
+        finally { busy = false; }
+    }
+
+    private async void SignOut()
+    {
+        busy = true;
+        try { status = await PlayEarn.SignOut() ?? "Signed out of Play.Earn."; }
+        finally { busy = false; }
+    }
+}
+```
+
+## Verify the result
+
+1. Complete the tutorial while signed out. The component reports a local completion. Studio's **Test → Events → Live** receives no event from that click.
+2. Choose **Connect Play.Earn** and use the displayed code on the approval page. Keep the scene running. When the component shows **Play.Earn connected**, choose **Refresh points** to read your starting balance.
+3. Complete the tutorial once. In **Events → Live**, check `level.completed`, `levelId: "tutorial"` and numeric `stars: 3`. Wait for quest evaluation and refresh the balance. It should increase by 10. A second completion can arrive as another accepted event while the quest's per-player limit keeps the balance at starting points plus 10.
+4. Sign out and complete the tutorial again. Local gameplay remains available. Sign in again before testing earning with another account.
+
+In your game, call `Track` from the code that confirms a level was completed. Keep initialization in the startup scene and use your own UI to display approval and failure states. For WebGL, test that the browser opens the approval link from the button click. [Unity API and lifecycle](/docs/unity/reference/)
+
+# [Unity API reference](/docs/unity/reference/)
+
+Initialization, asynchronous results, counters and errors in the Unity SDK.
+
+Use `using PlayEarnSdk;` and the static `PlayEarn` class. Call it on the Unity main thread in Play Mode or a player. See the [Unity guide](/docs/unity/) for scripts you can add to a scene.
+
+## Initialization
+
+`PlayEarn.Init(string apiKey, PlayEarnOptions options)` returns void. Pass the channel's publishable key without spaces. A successful initialization creates a runner that persists across scenes. Subsequent calls are ignored while that client exists. Invalid input leaves the SDK uninitialized, so you can correct it and retry. Pairing or sign-in verifies the key with the service.
+
+| PlayEarnOptions field | Default | Meaning |
+| --- | --- | --- |
+| `ApiUrl` | Required | Absolute HTTP or HTTPS API base URL. Use HTTPS for hosted builds. |
+| `Mode` | `PlayEarnMode.Legacy` | Use `PlayEarnMode.Linked` to earn or `PlayEarnMode.Capture` for Studio test runs. Legacy is for local guest fixtures only. |
+| `FlushAt` | 20 | Send threshold and maximum batch size, clamped to 1 through 50. |
+| `FlushIntervalMs` | 5000 | Delay from the first queued event, minimum 0. |
+| `RetryBaseMs` | 1000 | Base retry delay, minimum 1 millisecond. |
+| `Debug` | false | Logs SDK diagnostics to the Unity console. |
+
+Use `PlayEarn.SdkVersion` when reporting issues.
+
+## Storage and recovery
+
+- **Linked** keeps credentials in memory. On pause, focus loss or quit, the runner tries to save pending and waiting events to `PlayerPrefs` before flushing. After approval, `CompleteSignIn()` restores only events saved for the same publishable key and player ID.
+- **Capture** keeps both the session and queue in memory. Restarting loses both.
+- **Legacy** can restore both the session and queue from `PlayerPrefs` at startup.
+
+Queue saves keep the newest events that fit in 262,144 UTF-16 code units of serialized data. A crash before the next save can lose events.
+
+If a linked session refresh returns 401, the SDK tries to save unsent events before clearing the session and active queue. Offer sign-in again when `PlayEarn.PlayerId` becomes null. Calling `SignOut()` at this point removes the last verified player's saved queue.
+
+## Sign-in and capture
+
+Await each operation before starting another. The following calls use the `PlayEarn.` prefix. For `Task<string>` calls in this table, null means success and any string is an error code.
+
+| Call | Return type | Behavior |
+| --- | --- | --- |
+| `BeginSignIn()` | `Task<PlayEarnSignIn>` | Check `Error` first. Show `Code` and `VerificationUrl`. Use `ExpiresAt` and `IntervalSeconds` to schedule polling. |
+| `CompleteSignIn()` | `Task<string>` | Checks once. On success, read `PlayEarn.PlayerId`. |
+| `SignOut()` | `Task<string>` | Cancels pending sign-in and clears the active and saved queues for the current or last verified player. Requests revocation when a session is available. |
+| `StartTestCapture(string code)` | `Task<string>` | Pairs a capture build with a Studio run. Success returns null. |
+| `StopTestCapture()` | `void` | Drops the local capture session and queue. Stop the run separately in Studio. |
+
+Poll only until expiry. Wait at least the returned interval on `authorization_pending`. Increase the delay on `rate_limited`. Stop on decline or other errors. The SDK keeps the private polling credential. `PlayerId` is null before linking and during capture.
+
+## Tracking and delivery
+
+`PlayEarn.Track(string eventName, IDictionary<string, object> properties = null)` returns an event ID string when queued or null when skipped. Finish linking or pairing first. Use 1 to 100 ASCII letters, digits or `_ . : -`. Use strings, finite numbers, booleans or null for values. Keep properties within 8192 UTF-8 JSON bytes.
+
+| Member | What to check |
+| --- | --- |
+| `PlayEarn.Queued` | Waiting events plus the pending batch. At 1000 waiting events, a new event displaces the oldest waiting event. |
+| `PlayEarn.Flush()` | Returns `Task<string>`. Joins an existing flush. A null result can include rejected events. Check counters and Studio. |
+| `PlayEarn.Stats` | Snapshot of cumulative `Accepted`, `Duplicate`, `Rejected` and `Retry` counts. Retry counts each request to resend an event. |
+| `PlayEarn.SetEnabled(false)` | Clears queued work and suppresses sending. In-flight requests may finish. Pass true to resume new events. |
+
+Event delivery allows eight attempts per batch per flush, with backoff for network errors, 408, 429 and 5xx. A request times out after 30 seconds. A retryable batch can remain pending for another flush. Avoid creating another event for the same action. Flush before quitting or signing out. Pause, focus loss and quit trigger best-effort sends.
+
+## Player results
+
+Use these calls after linking. Await the task and check the result's `Error` string for null before reading data.
+
+| Call | Result |
+| --- | --- |
+| `PlayEarn.GetRewards()` | `PlayEarnRewards` with `Mode` and `IsGuest`. For `"points"`, use `Points`. For `"token"`, use `Earned`, `Pending`, `Claimable`, `Withdrawn`, `Decimals` and, when present, `NextPayoutAt` and `PortalUrl`. Amounts are base-unit strings. |
+| `PlayEarn.GetPortalLink()` | `PlayEarnPortalLink` with `Url` and `ExpiresAt`. Linked players get the portal route and may need browser sign-in. |
+| `PlayEarn.SpendPoints(string amount, string reason, string idempotencyKey)` | `PlayEarnSpend` with `Balance` and `Duplicate`. Use positive whole digits, a reason up to 100 characters or null, and a unique key of 1 to 100 characters per purchase. Retry with that same key. |
+
+`PlayEarn.OpenPortal()` returns void and opens the URL after fetching it. For WebGL, fetch the link in advance and open it on a player click to avoid popup blocking.
+
+## Error codes
+
+| Code | Action |
+| --- | --- |
+| `not_started` | Check Play Mode, key and URL, then initialize. |
+| `invalid_session_state`, `player_link_required` | Check the mode, pending operations, approval and player access. |
+| `invalid_input` | Check the pairing code or spend arguments. |
+| `disabled` | Check opt-out and earlier errors before enabling sending. |
+| `network_error`, `retry` | Check connectivity and the queue before flushing again. |
+| `insufficient_points` | Refresh the balance and leave the purchase unfulfilled. |
+| `sdk_upgrade_required` | Update the SDK and restart the game. |
+| `invalid_answer`, `invalid_session_answer`, `internal_error`, `http_<status>` | Record the SDK version, operation and error code for support. Exclude credentials and player data. |
+
+Other service codes can pass through unchanged. See the [integration guide](/docs/integration/) and [shared reference](/docs/reference/).
+
+# [Set up your game](/docs/integration/)
+
+Verify one gameplay event in Studio, then check that a linked player earns the expected reward.
+
+Start with one action you can repeat on demand, such as hitting a target. First inspect the event in **Test capture**. Then run the same action with a linked player in **test** and check the balance.
+
+These instructions cover the Web preview and the Unity SDK. Confirm that your Studio and API support sign-in and capture before integrating.
+
+## Choose a channel in Studio
+
+1. Create or select your game in Studio and select **test**.
+2. Open **Keys**. Choose a channel for this build or use **Add channel**. Select **Points** for an in-game balance or **Coin** for token rewards.
+3. Copy the publishable key from that channel's row. Configure the SDK with the key and the HTTPS API origin supplied for your environment. Follow the [Web guide](/docs/web/) or [Unity guide](/docs/unity/).
+4. In **Players**, check whether the game requires an invitation. Invite the email address you will use for the linked test if needed.
+
+The publishable key selects the game, environment and channel. The SDK mode selects how the build sends events. Set it explicitly. Both SDKs default to a legacy guest mode reserved for local fixtures.
+
+| Run | Web mode | Unity mode | Effect |
+| --- | --- | --- | --- |
+| Inspect events | `"capture"` | `PlayEarnMode.Capture` | Separate test stream, no credits |
+| Verify earning | `"linked"` | `PlayEarnMode.Linked` | Test key, test balances and quest budgets |
+| Release where enabled | `"linked"` | `PlayEarnMode.Linked` | Live key, live balances and quest budgets |
+
+Keep the test and live build settings separate. Only the publishable key (`pe_pk_test_` or `pe_pk_live_` prefix) belongs in client configuration. If you need trusted events, create a secret key in **Keys** and store it on your game server. Studio shows it once. Never bundle a secret key, session credential or pairing code.
+
+## Inspect one event
+
+1. Open **Events → Test capture**, choose the same channel and select **Start capture**.
+2. Start the SDK in capture mode. Pass the one-use pairing code to `startTestCapture` on Web or `StartTestCapture` on Unity. Wait for pairing to succeed.
+3. Fire `target.hit` once from the gameplay callback with properties like `{"zone":"bullseye","hits":1}`. Flush the SDK. Check that Studio shows one event with the expected name, values and types.
+4. If you have a matching quest, select it and choose **Preview quest**. This estimates matches and payouts from the capture without crediting players or consuming a budget.
+5. Flush before stopping the SDK capture. Select **Stop capture** in Studio to end the run. **Pause stream** only pauses the view.
+
+Each run lasts up to 30 minutes and stores up to 1,000 events. Studio can inspect it for seven days after expiry. Keep names stable and put changing values in properties. Leave email addresses, credentials and other personal data out of events.
+
+## Verify the reward
+
+On a Points channel, [preview and publish a bullseye quest](/docs/integration/quests/) using the capture above. It awards 10 points once per player for `target.hit` with `zone` equal to `bullseye`. Follow [player linking](/docs/integration/player-link/) to connect your test account.
+
+1. Start a fresh linked SDK instance. Put the sign-in control where it fits your game. Show the returned code and let the player open the verification URL, confirm the game and approve with the intended Play.Earn account.
+2. Call the completion method at the returned interval until approved or expired. Wait for a player ID before tracking. The SDK keeps the poll credential private. Signing in to your game alone does not link a Play.Earn account.
+3. Read the starting balance. Hit the bullseye once, flush and check **Events → Live** in the selected **test** environment. The Live tab shows incoming events for the selected environment. **Catalog** shows the names and property types Studio has seen.
+4. Check the quest evaluation, then read rewards again. With one qualifying completion, the balance should increase by 10. Evaluation runs asynchronously after acceptance.
+5. Sign out before switching accounts. Start a new sign-in if the session can no longer refresh. Keep queued actions with their original player.
+
+For a Coin channel, check **Coin** and the quest's coin budget first. Verify `earned` before testing withdrawal. The player needs a linked wallet and an eligible payout in the portal. The SDK never needs a wallet key.
+
+Before using live settings, confirm the live channel, access policy, quests and budgets separately. Remove capture controls from release builds. See [Troubleshooting](/docs/integration/troubleshooting/) or the [SDK reference](/docs/reference/) for delivery and accounting details.
+
+# [Link a player](/docs/integration/player-link/)
+
+Set access in Studio, let players approve their account, verify the first reward and recover a lost session.
+
+Offer Play.Earn sign-in when a player wants to earn. Keep ordinary gameplay available while they decide, while the network is down and after they decline. The preview Web and Unity SDKs skip events before linking. Start tracking for rewards only when the SDK returns a player ID.
+
+## Set access in Studio
+
+The game's organization owner opens **Players** in Studio. **The access policy and invitation list apply to the whole game**, across channels and both **test** and **live**. Check the effect on existing players before changing either.
+
+- **Any verified account** allows any player with a verified Play.Earn account to approve. To restrict access, choose **Require an invitation**.
+- **Invite only** requires the verified account email to be on the list. Enter it in **Player email** and choose **Add invitation**. Look for **Invitation added.** Share the game instructions separately. Adding the address sends no email and creates no link.
+- **Remove invitation** takes the address off the list. While **Invite only** is active, this blocks new approvals and protected calls such as sending events, even for a previously linked player. The connection remains on record. Choose **Allow any verified account** to reopen access for everyone.
+
+## Add a sign-in button
+
+Use the [channel's publishable key](/docs/integration/) for **test** and the matching HTTPS API origin. Start in linked mode. Keep test and live settings separate. Test capture uses its own pairing code and cannot link a player.
+
+Follow the [Web example](/docs/web/#connect-a-player) or [Unity example](/docs/unity/#link-a-player). For a custom client, see [linked sign-in over HTTP](/docs/reference/http/#linked-sign-in).
+
+1. On a player click, call `sdk.beginSignIn()` or `PlayEarn.BeginSignIn()`. Disable repeat clicks. Keep one request and one polling loop per client. Starting again can replace the credential for the first request.
+2. Show the 10-character game code and a button for the returned verification URL. Keep the game running while the player visits the page in another tab or on another device. The SDK keeps `pollToken` private. A custom client sends it only as the bearer for polling. Never put it in a link or show it to the player.
+3. Wait at least `intervalSeconds` before each `sdk.completeSignIn()` or `PlayEarn.CompleteSignIn()`. Await each call before scheduling another. Use `expiresAt` as the deadline, including after resuming the game. The preview currently allows five minutes and requests three seconds between checks.
+
+Keep server secrets out of the build. Keep codes, tokens, authorization headers and account emails out of logs, analytics, support screenshots and gameplay events.
+
+## What the player approves
+
+1. Open the verification URL. If prompted, sign in to Play.Earn with the six-digit email code. Enter that code only on Play.Earn.
+2. On **Connect a game**, check the email. Use **Switch account** if necessary. Enter the game's 10-character code in **Code shown in your game** and choose **Check code**.
+3. Compare the game, channel, environment and code with the game you opened. Choose **Decline** if anything differs. Otherwise choose **Approve sign-in**. When you see **Approved. Return to your game.**, go back to the game.
+
+## Finish or retry
+
+Browser approval still needs a successful poll before the game has a session.
+
+| Poll result | Game behavior |
+| --- | --- |
+| 409 `authorization_pending` | Keep the code visible and check the same request after the interval. |
+| 429 `rate_limited` | Increase the delay. Respect both the interval and any `Retry-After` in seconds. Starting new requests is rate limited too. |
+| Expiry or poll 401 | Stop polling, hide the code and offer a new attempt. An expired or consumed request cannot issue another session. |
+| Poll 403 | Stop polling. Respect a decline. For an invitation error, check the account with the owner. After a disconnect, start fresh if the player wants to reconnect. |
+| Success | Stop polling and hide the code. Web returns the player ID. Unity returns a null error and sets `PlayEarn.PlayerId`. Enable earning for that player. |
+
+On cancellation or a network failure, let the player return to gameplay. End the loop and wait for any outstanding call to settle before offering another attempt. Clear stale codes and re-enable the button when there is no active session.
+
+## Check the connection in Studio
+
+Use a fresh test player and select the same game and **test** environment. Refresh **Players** after each step.
+
+1. Check **Sign-in attempts in the last 30 days** and **Approved attempts in the last 30 days**. If approval appears without a link, check the final poll.
+2. Find the SDK's **Player ID** and check **Linked**. The activity table shows the 100 most recent links. **Linked players** includes disconnected records, so check the row for **Disconnected**.
+3. Perform a [qualifying quest action](/docs/integration/quests/) and flush. Check **Events → Live** for the channel, accepted event and quest result. **Live** shows traffic for the selected environment.
+4. Return to **Players**. Check **First event** and, after evaluation credits the player, **First reward**. Compare the reward balance before and after. A first event with a **Pending** reward is a reason to inspect quest evaluation.
+
+## Sign out, disconnect or recover
+
+**Switching players in the game.** Stop tracking, finish polling, flush and resolve retries before calling `sdk.signOut()` or `PlayEarn.SignOut()`. This clears local state and the selected player's saved queue before requesting revocation of this game session. Check for errors before reporting successful revocation. Other sessions and the portal connection remain. Clear the old player's reward display before linking another account.
+
+**Disconnecting in the player portal.** Under **Connected games**, choose **Disconnect** beside the game and environment. This revokes the account's link and all its game sessions there, across devices and channels. Other games and environments remain connected. To reconnect, start a new request and approve it again.
+
+**Recovering a lost session.** On an access 401, let the SDK refresh. If refresh also returns 401, the SDK tries to save unsent events and clears the active session. When `sdk.playerId` is undefined or `PlayEarn.PlayerId` is null, pause earning and offer sign-in again. **Skip explicit sign-out during recovery** because it erases the saved queue.
+
+Both SDKs keep linked credentials in memory. Only a successful sign-in with the same publishable key and player ID restores available saved events. Reuse the same Web client with its default memory store. [Web storage](/docs/web/reference/) can persist events across reloads, and [Unity storage](/docs/unity/reference/#storage-and-recovery) uses `PlayerPrefs`. Saves are best effort. Never replay one player's actions for another player or move events between environments.
+
+# [Turn a game event into a quest](/docs/integration/quests/)
+
+Capture a bullseye, preview a Points quest in Studio and verify that a linked player earns 10 points exactly once.
+
+The SDK reports what happened in your game. You define the reward rule in Studio. This walkthrough uses the [preview SDK setup](/docs/integration/) with a **Points** channel in **test**.
+
+## Choose one gameplay action
+
+Send `target.hit` once when the game resolves a hit and knows the zone. A tap can miss, and a collision can span several frames. Track from the callback that records the hit in the score.
+
+Keep the name stable and put changing values in flat properties. Use the same keys and types across builds. For example, `zone` is a string such as `bullseye` or `outer`, and `hits` is the numeric hit count for the round. Other games might send `level.completed` with `levelId` and `stars`, or `match.finished` with a boolean `won`.
+
+In the [Web callback](/docs/web/#track-real-hits-and-show-rewards), call `await sdk.track("target.hit", { zone, hits })`. In [Unity](/docs/unity/#send-gameplay-events-and-spend-points), call `PlayEarn.Track` with the same name and properties.
+
+## Capture one bullseye
+
+1. In **Events → Test capture**, select the Points channel and choose **Start capture**. Pair the build in capture mode with that channel's test publishable key and the one-use code. Wait for **Paired**.
+2. Start a fresh round, hit the bullseye once and flush the SDK. Expand `target.hit`. Expect one **Accepted · Test** row with `{"zone":"bullseye","hits":1}`. If you see two rows, check for repeated callbacks before continuing.
+3. Choose **Stop capture**. Keep the run for preview. **Pause stream** only pauses the display.
+
+## Preview and publish in test
+
+Open **Quests → New quest**. Enter the event name directly even if it has no catalog suggestion. Leave any Coin fields blank.
+
+| Field | Value | Meaning |
+| --- | --- | --- |
+| Name | First bullseye | Identifies the quest in event results |
+| Event | `target.hit` | Exact event name |
+| Add condition | `zone` **equals** `bullseye` | Enter the value without quotes |
+| Lowest trust level | **Game (publishable key)** | Accepts SDK events at level 1 |
+| Points reward | `10` | Points per paid completion |
+| Points budget | `100` | Total across players, enough for ten awards |
+| Limit per player | `1` | One paid completion per player |
+
+Every condition must match on the same event. A missing property fails even **is not**. Use **is present** to check for a key alone. **equals** and **is not** compare numerically when both values parse as numbers and otherwise compare their text. **greater than**, **at least**, **less than** and **at most** require numeric values. For example, adding `hits` **at least** `3` would exclude the first hit.
+
+Below the form, choose the existing capture by channel and time. Select **Preview draft**. Expect **1 match · 1 simulated completion · 10 points**. Preview uses the configured budget and limit for that run. It spends nothing and credits nobody.
+
+Select **Publish quest**. To recheck the published version, select the run and quest in **Events → Test capture** and choose **Preview quest**. To change a rule, use **Edit → Publish new version**. The version active when the server received an event governs that event. Prior spending and player credits still count toward the quest's limits.
+
+## Verify a linked award
+
+Start a fresh SDK instance in linked mode with the same test key. [Link a player](/docs/integration/player-link/) who has never earned this quest. For a clear balance check, use a game with no other rewards for these actions. Read the starting points with `sdk.player.rewards()` on Web or `PlayEarn.GetRewards()` in Unity.
+
+Keep Studio in **test** and open **Events → Live**. The Live tab shows the selected environment. Perform each action in order and flush after each one. **accepted** means the server queued evaluation. Wait for **Checking...** to clear in **Quests**, then read the balance again.
+
+| Action | Quest result | Change from starting balance |
+| --- | --- | --- |
+| Miss the bullseye but hit `outer` | conditions not met | 0 |
+| Hit `bullseye` | credited 10 points | +10 |
+| Hit `bullseye` again | player limit reached | +10 |
+
+A new hit gets a new event ID, even with identical properties. Retrying the same ID in the same game and environment returns `duplicate` without another evaluation. Let the SDK retry delivery. Calling track again records another action.
+
+## Before going live
+
+Check the live key, channel, quests and budgets separately. **Live Coin rewards require trust level 2**, even when Studio is set to level 1. A linked client event can be accepted and still show **trust too low**. Have your game backend verify the action and send a [trusted server event](/docs/reference/http/#game-backend-only) for the linked player. Keep secret keys on the server. Only the publishable key belongs in the game build.
+
+# [Test your integration before release](/docs/integration/release-checklist/)
+
+Verify sign-in, delivery and quest results in a Test build before switching to Live credentials.
+
+Run these checks on every target you ship. Use a Test build with the same event callbacks as your release build. Keep Test and Live keys in separate build settings.
+
+## Test one event and one reward
+
+Use the [browser example](/docs/web/example/) or [Unity scene example](/docs/unity/example/) to check the SDK on its own. Then repeat the checks using a real action in your game.
+
+| Check | What you should observe |
+| --- | --- |
+| Pair a capture, perform the action once and flush | One **Accepted · Test** row with the expected event name and property types. The capture leaves quest progress and balances unchanged. |
+| Perform the action before linking | Local gameplay continues and the action earns nothing. After linking, perform it again to send a fresh event. |
+| Approve from a Test account, then try a decline or let a code expire | Approval gives the game a verified player ID after polling. Decline and expiry leave earning unavailable and allow a fresh attempt. In invite-only mode, check an invited and an uninvited email. |
+| Trigger the action with a linked player | Studio shows the event in **Events → Live** with **Test** selected. Inspect quest evaluation and refresh the player's balance after processing. |
+| Repeat the action and reconnect after a brief network outage | A new action can be evaluated against the configured cap. Let the SDK retry an unsent batch with its original event IDs. Keep a record of the expected award and compare the balance. |
+| Sign out and approve a different account | The next tracked action belongs to the newly verified player. Queued events from the earlier account cannot be delivered under the new one. |
+
+If any result differs, follow [Troubleshooting](/docs/integration/troubleshooting/) before changing your build settings.
+
+## Review the Live configuration
+
+- Confirm the Live publishable key belongs to this game and channel. Use the assigned HTTPS API base URL. Check invitation settings under **Players**.
+- Review each enabled quest's event name, property types, player limit, reward and total budget. Live Coin rewards require trusted events from your game backend. Keep the secret key on that backend. [Trusted event API](/docs/reference/http/#game-backend-only)
+- Remove the test pairing UI and turn off payload logging. Keep the sign-in control wherever it fits your game. For hosted browser games and Unity WebGL, test from the actual game origin and check the browser's network and content security policy.
+- Confirm that the UI distinguishes earned coins from claimable coins. If the game spends points, verify that a purchase retry uses the original idempotency key. [Reward and spending reference](/docs/reference/)
+
+# [Troubleshooting](/docs/integration/troubleshooting/)
+
+Find where an event stopped between the SDK, Studio, quest evaluation and withdrawal.
+
+Use one known action and follow it from the device to Studio. Record the environment, channel, SDK version, UTC time, event ID and any `X-Trace-Id`. Omit keys, codes, authorization headers, tokens and personal data from support reports.
+
+## No event leaves the game
+
+- Set linked or capture mode explicitly. Wait for a player ID from the final sign-in poll or a successful capture pairing before tracking. Calls during a session change can be ignored.
+- Check that tracking is enabled. Try `target.hit` with no properties, flush and inspect the result. Empty names, oversized payloads and values that cannot be serialized can be dropped locally.
+- For browsers and Unity WebGL, inspect the `OPTIONS` request and the following SDK call. Check the HTTPS origin, certificate, path and your site's `connect-src` policy. Allow the [SDK headers](/docs/reference/http/) through your proxy. Use bearer authentication and omit cross-origin cookies.
+
+## Pairing or sign-in fails
+
+Follow [Link a player](/docs/integration/player-link/) to check the account, invitation policy and final poll. Keep ordinary gameplay available during recovery.
+
+| Symptom | Next check |
+| --- | --- |
+| Capture returns 401 | Check the key, game, environment and channel. A pairing code works once. If used, stopped or expired, start a fresh run and pair with its new code. |
+| Event rejected with `capture_full` | Stop the full capture in the SDK and Studio. Start a new run and pair again. Retrying the same run cannot add space. |
+| `invalid_session_state` | Check the mode, wait for the current operation and call begin before polling. Use a fresh client to change modes. |
+| `authorization_pending` | Keep the existing request. Wait at least `intervalSeconds` between checks. |
+| `rate_limited` | Back off, honor `Retry-After` and keep only one polling loop. Stop at expiry. |
+| Poll returns 401 | Stop using the expired or unavailable request. Offer a new code on demand. |
+| Poll returns 403 | Stop polling. Respect a decline, check invitation eligibility or request fresh approval after a disconnect. |
+| Game session refresh returns 401 | Offer [sign-in recovery](/docs/integration/player-link/#sign-out-disconnect-or-recover) for the same player and key. Explicit sign-out clears saved events. |
+| `player_link_required` | Pause earning. Check for a disconnected link, a revoked key or a missing invitation under **Invite only**. Resolve access before retrying. Signing in again alone cannot restore a removed invitation. |
+| `sdk_upgrade_required` | Stop sending and update to a supported SDK version. |
+
+## Studio shows a different result
+
+Check the selected environment and tab. A capture appears in **Test capture** only. Resume a paused stream and clear the name filter. For a linked session, inspect **Live** and each result in the batch. HTTP 202 can include rejections.
+
+- If the event was **rejected**, check the exact [event constraints](/docs/reference/http/) and device clock. Correct the producer before repeating the gameplay action.
+- For a **duplicate**, look up the original event. Keep its ID on retries and generate a new ID only for a new occurrence.
+- If the event was **accepted with no credit**, allow time for evaluation. [Compare the event with the quest](/docs/integration/quests/), including the name, property types, threshold, minimum trust, caps and remaining budget. A server-only quest requires a trusted backend event.
+- If a **spend timed out**, retry the same purchase with its original idempotency key. Use the debit ID to grant the item only once.
+
+## Earned coins are missing from the wallet
+
+Check the same account and environment in the portal. Pending coins may still need wallet linkage, a hold period or the next payout. Check the available amount, withdrawal minimum, any pause and existing withdrawal status. A submitted transaction can still be awaiting settlement. Read [how claims work](/docs/reference/contracts/) before comparing an SDK balance with a wallet balance.
+
+# [SDK reference](/docs/reference/)
+
+Follow a gameplay action from a client or game server to a player balance and an optional coin withdrawal.
+
+This reference describes the APIs used by the [Web preview](/docs/web/) and [Unity SDK](/docs/unity/). For a first integration, [set up a test channel](/docs/integration/).
+
+| Question | Where to look |
+| --- | --- |
+| What methods, options and results does my SDK expose? | [Web API](/docs/web/reference/) · [Unity API](/docs/unity/reference/) |
+| How does a custom client sign in, pair a capture or send a trusted event? | [HTTP API](/docs/reference/http/) |
+| What does a wallet receive when a player withdraws? | [Reward contracts](/docs/reference/contracts/) |
+| Why did a successful request leave the balance unchanged? | [Troubleshooting](/docs/integration/troubleshooting/) |
+
+## Which value should the game show?
+
+Read rewards for the linked player and branch on `mode`. Amounts travel as decimal strings. Keep integer precision when parsing or comparing them.
+
+- In `points` mode, show `points` as a whole number. Spending 4 from 10 leaves 6. Points stay in the game ledger.
+- In `token` mode, show `earned` for progress and `claimable` for the currently withdrawable amount. Use `decimals` for display. With 18 decimals, `"1500000000000000000"` represents 1.5 coins.
+
+A quest can credit a player before a payout includes their wallet. The portal handles withdrawal. A game that only displays rewards needs no contract connection.
+
+# [HTTP API](/docs/reference/http/)
+
+Request and response details for linked sessions, test capture, gameplay events, rewards and trusted game servers.
+
+This protocol is used by the [Web preview](/docs/web/) and [Unity SDK](/docs/unity/). Use the supplied HTTPS API origin plus each path below. Send JSON bodies with `Content-Type: application/json`. Times use RFC 3339.
+
+## Authentication and transport
+
+| Credential | Where to send it |
+| --- | --- |
+| Channel publishable key | `PlayEarn-Key` for sign-in and pairing |
+| Poll token | `Authorization: Bearer <pollToken>` for one sign-in request's polls |
+| Game access token | `Authorization: Bearer <accessToken>` for linked player calls |
+| Refresh token | JSON body only for refresh and sign-out |
+| Capture access token | Bearer only for capture events |
+| Game server secret | Bearer only on the two game backend routes |
+
+Keep all tokens private. The publishable key identifies a build's scope. The server takes the player identity from the approved session. A player ID alone cannot authenticate a game client.
+
+SDK paths under `/v1/sdk/` allow cross-origin GET, POST and OPTIONS with wildcard origin. Send no cross-origin cookies. Preflight returns 204. The API allows the authentication and JSON headers above plus the following SDK headers, `tracestate` and `baggage`. Browsers can read `X-Trace-Id` and `Retry-After`.
+
+| SDK header | Value |
+| --- | --- |
+| `PlayEarn-Client` | SDK, version and platform, for example `web/0.1.0; platform=web` |
+| `PlayEarn-Request-Id` | Random ID, stable across retries of the same batch. Keep it within 64 characters for capture. |
+| `PlayEarn-Attempt` | Start at 1 and increment on each attempt |
+| `PlayEarn-Sent-At` | Device time of this attempt |
+| `traceparent` | Fresh W3C trace context per request |
+
+## Linked sign-in
+
+Use the hosted approval flow for earning. Guest creation and guest email upgrades are legacy local fixtures. The game chooses where to offer sign-in.
+
+| Method and path | Credential and request | Success |
+| --- | --- | --- |
+| `POST /v1/sdk/sign-in` | Publishable key, no body | 200 with `code`, `verificationUrl`, `pollToken`, `expiresAt`, `intervalSeconds` |
+| `POST /v1/sdk/sign-in/poll` | Poll bearer, no body | 200 with `playerId`, `isGuest: false` and `tokens` |
+| `POST /v1/sdk/sessions/refresh` | JSON object with `refreshToken` | 200 with `playerId` and replacement `tokens` |
+| `POST /v1/sdk/sign-out` | JSON object with `refreshToken` | 204, no body |
+
+Show the 10-character code and verification URL. The player enters the code on Play.Earn and confirms the game and account. The preview gives the player five minutes and specifies a three-second polling interval. Use the returned timing values. On 409 `authorization_pending`, wait and poll again. Stop on success, decline or expiry. Each approval issues one game session.
+
+The `tokens` object contains `accessToken`, `accessExpiresAt`, `refreshToken` and `refreshExpiresAt`. Serialize refresh calls and replace the pair together. A used refresh token cannot be reused. On a game access 401, refresh once and retry with the new access token. On a refresh 401, discard the session and prompt for sign-in again.
+
+## Test capture
+
+| Method and path | Credential and request | Success |
+| --- | --- | --- |
+| `POST /v1/sdk/capture/pair` | Matching publishable key and JSON object with `code`, the 16-digit hexadecimal pairing code from Studio | 200 with `runId`, `accessToken` and `expiresAt` |
+| `POST /v1/sdk/capture/events` | Capture bearer and event batch | 202 with `results` |
+
+The code works once. A capture token cannot read rewards or spend points. The server isolates events by run and never submits them for earning. For run limits and preview steps, see [Set up your game](/docs/integration/).
+
+## Gameplay events
+
+`POST /v1/sdk/events` uses the game access bearer and records client events at trust level 1. Send 1 to 50 events per request. Capture uses the same body.
+
+```json
+{
+  "events": [
+    {
+      "id": "0193b4f0-7c1a-7d2e-9f00-5a1b2c3d4e5f",
+      "name": "target.hit",
+      "schemaVersion": 1,
+      "properties": { "zone": "bullseye", "hits": 1 }
+    }
+  ]
+}
+```
+
+- Generate a fresh UUIDv7 `id` when the action occurs. Reuse it on retries. Normal delivery deduplicates by game, environment and event ID.
+- Use 1 to 100 ASCII letters, digits, underscores, periods, colons or hyphens for `name`. Match the quest spelling and case exactly.
+- Optional `properties` must be a JSON object up to 8,192 bytes when serialized. Keep property types consistent. Optional `schemaVersion` defaults to 1.
+- Optional `timestamp` records device time. The server rejects times over 30 days old or more than 24 hours ahead. Reward timing uses server receipt time.
+
+HTTP 202 returns one result per event in input order. An example response is
+
+```json
+{
+  "results": [
+    { "id": "0193b4f0-7c1a-7d2e-9f00-5a1b2c3d4e5f", "status": "accepted" }
+  ]
+}
+```
+
+| Status | Handling |
+| --- | --- |
+| `accepted` | Remove from the queue. Linked events await quest evaluation. |
+| `duplicate` | Remove from the queue. The ID was already recorded. |
+| `rejected` | Remove and inspect `reason`, such as `invalid_event_id`, `invalid_name`, `properties_too_large`, `timestamp_in_future`, `timestamp_too_old` or `capture_full`. |
+| `retry` | Requeue only affected events with unchanged IDs. A temporary storage failure can return `server_busy`. |
+
+## Rewards and points
+
+All three calls use the game access bearer.
+
+| Method and path | Request | Success |
+| --- | --- | --- |
+| `GET /v1/sdk/players/me/rewards` | No body | 200 with `mode`, `isGuest`, `decimals` and balance fields |
+| `POST /v1/sdk/players/handoff` | No body | 200 with `url`. Linked players get the portal's `/play` page. |
+| `POST /v1/sdk/points/spend` | Purchase object below | 200 with `balance`, `debitId` and `duplicate` |
+
+The linked handoff is a regular browser destination. The portal may require sign-in. Ignore the placeholder `expiresAt` for this flow. Only offer links where the channel allows them.
+
+For `mode: "points"`, use `points` directly as a whole-number string. The current API also returns `decimals` in this mode. Apply that scale only to token amounts. To spend four points, send
+
+```json
+{ "amount": "4", "reason": "shop.shield", "idempotencyKey": "order-81" }
+```
+
+For `POST /v1/sdk/points/spend`, send `amount` as a positive integer string. The required `idempotencyKey` must be 1 to 100 characters long. The optional `reason` can be up to 100 characters long.
+
+On both spend routes, use a unique key for each purchase and reuse it when retrying after a timeout. Repeating a key for the same player, game and environment returns the existing debit ID, current balance and `duplicate: true`.
+
+For `mode: "token"`, read `earned`, `pending`, `claimable` and `withdrawn` as base-unit strings. Optional `nextPayoutAt` is a schedule estimate. The preview omits `portalUrl` on the `ios` channel. See [Reward contracts](/docs/reference/contracts/) for the difference between the available balance and the cumulative claim.
+
+## Game backend only
+
+Use a game secret key (`pe_sk_test_` or `pe_sk_live_` prefix) as the bearer on your own server. The key selects game and environment. [Live Coin quests](/docs/integration/quests/) require server-confirmed events at trust level 2 or higher. Verify gameplay on your server before sending events to `POST /v1/server/events`. An accepted SDK event has trust level 1 and cannot earn live Coins.
+
+[Hosted Play.Earn sign-in](/docs/integration/player-link/) authorizes the game's SDK session. It does not sign the player into your backend. For both routes, authenticate the player in your game and look up their linked Play.Earn UUID using a verified account mapping on your server. The SDK's `playerId` helps correlate records, but a UUID sent by the client cannot prove account ownership. If you lack a verified mapping, confirm the backend integration with your Play.Earn contact before using either route.
+
+| Method and path | JSON body | Success |
+| --- | --- | --- |
+| `POST /v1/server/events` | `playerId`, channel name in `channel`, and `events` as above | 202 with the same ordered results, at trust level 2 |
+| `POST /v1/server/points/spend` | `playerId` (UUID), `amount` (positive integer string), `idempotencyKey` (nonempty string) and optional `reason` (string) | 200 with `balance`, `debitId` and `duplicate` |
+
+The backend spend schema sets no maximum length for `idempotencyKey` or `reason`. The 100-character limits apply only to the SDK route.
+
+## Errors and retries
+
+API errors include `status`, `code`, `message` and, when available, `traceId`. Keep one event request in flight. Use bounded exponential backoff with full jitter for network failures, 408, 429 and 5xx. Honor `Retry-After` in seconds. Avoid stacking HTTP library retries on SDK retries.
+
+| HTTP | Examples | Action |
+| --- | --- | --- |
+| 400 or 422 | `invalid_request` | Correct headers, types and batch size. |
+| 400 | `unknown_channel`, `invalid_amount` | Check the backend channel or positive spend amount. |
+| 401 | `unauthorized` | Check the credential for this route. Refresh only a game session. |
+| 403 | `forbidden`, `player_link_required` | Check approval, invitation and active player link. |
+| 409 | `insufficient_points` | Read the balance before offering another purchase. |
+| 426 | `sdk_upgrade_required` | Stop sending until the SDK is updated. |
+| 429 | `rate_limited` | Wait at least the indicated delay and respect the poll interval. |
+| 500 | `internal` | Back off and retain the trace ID if failures persist. |
+
+# [Reward contracts](/docs/reference/contracts/)
+
+Understand the game token, payout distributor and difference between a cumulative allocation and a withdrawal.
+
+Use the [HTTP rewards response](/docs/reference/http/) to show a player's progress. For coins, the portal handles wallet linkage and withdrawal where available. Points stay off-chain. Neither the [Web SDK](/docs/web/) nor the [Unity SDK](/docs/unity/) needs to sign a blockchain transaction.
+
+This page describes the current development contracts. Confirm the network, environment and contract pair for your game before interpreting a balance. A coin symbol alone does not identify a token.
+
+## From a quest to a wallet
+
+1. A qualifying quest credits the ledger. The SDK's `earned` is the net total including adjustments. It includes amounts already withdrawn.
+2. The player links a wallet by signing a challenge in a supported portal flow. At payout, eligible credits for linked wallets form a cumulative allocation. A hold or missing link can leave earnings pending.
+3. A Merkle root commits to the allocations. Once active, the player can request **Withdraw** in the portal, subject to the minimum and any withdrawal pause. Play.Earn relays the claim with the proof for that wallet.
+4. The distributor transfers the difference to the wallet. Wait for settlement before treating a submitted withdrawal as complete.
+
+| SDK field | Meaning in token mode |
+| --- | --- |
+| `withdrawn` | Sum of recorded settlements |
+| `claimable` | Latest live allocation less recorded settlements for its address, floored at zero |
+| `pending` | `max(earned - withdrawn - claimable, 0)` |
+| `nextPayoutAt` | Estimated payout time, with no guarantee that a particular credit will qualify |
+
+The ledger can lag an on-chain transfer. The wallet's ERC-20 balance can also change when its owner sends or receives coins independently.
+
+## Contracts at launch
+
+| Contract | Role |
+| --- | --- |
+| `GameFactory` | Verifies the owner-signed launch for the chain and environment. Records one launch per game ID, environment and owner. |
+| `UrdDeployer` | Creates the Universal Rewards Distributor with the environment's timelock. |
+| `GameToken` | ERC-20 with 18 decimals. The constructor mints the full fixed supply to the distributor. |
+| `UniversalRewardsDistributor` | Holds the coins, checks proofs and records cumulative claims per account and reward token. The factory authorizes the configured root poster as updater and transfers distributor ownership to the launch owner. |
+
+The factory's launch tuple and public signatures, in argument order, are
+
+```solidity
+struct Launch {
+    string name;
+    string symbol;
+    uint256 supply;
+    bytes32 gameId;
+    string environment;
+    address owner;
+}
+
+function launchDigest(Launch calldata l, uint256 chainId) public view returns (bytes32);
+function predict(Launch calldata l) external view returns (address token, address distributor);
+function launch(Launch calldata l, uint256 chainId, bytes calldata signature) external returns (address token, address distributor);
+event GameLaunched(bytes32 indexed gameId, string environment, address indexed ownerWallet, address token, address distributor);
+```
+
+Studio converts the displayed supply to integer base units and left-pads the 16 game UUID bytes with 16 zero bytes. The EIP-712 domain uses `Play.Earn GameFactory`, version `1`, the chain ID and the factory as verifying contract. The signed `LaunchCoin` fields follow the tuple order with `uint256 chainId` last. Check the confirmed `GameLaunched` event for the actual token and distributor pair.
+
+## Read a distribution
+
+On the token, use `decimals()`, `totalSupply()` and `balanceOf(address account)`. One whole coin is `1000000000000000000` base units. On the distributor, the relevant interface is
+
+```solidity
+function owner() external view returns (address);
+function isUpdater(address updater) external view returns (bool);
+function timelock() external view returns (uint256);
+function pendingRoot() external view returns (bytes32 root, bytes32 ipfsHash, uint256 validAt);
+function root() external view returns (bytes32);
+function claimed(address account, address reward) external view returns (uint256);
+function claim(address account, address reward, uint256 claimable, bytes32[] calldata proof) external returns (uint256 amount);
+event Claimed(address indexed account, address indexed reward, uint256 amount);
+```
+
+`timelock()` is a duration in seconds. A pending root's `validAt` is a Unix timestamp in seconds, with zero indicating no pending update. Only `root()` identifies the active distribution. A proof for an older root can expire.
+
+## Interpret a claim
+
+The first argument is the recipient wallet, followed by the game token address, the **cumulative allocation in base units**, and the Merkle proof for that allocation. The contract verifies the double-hashed leaf `keccak256(bytes.concat(keccak256(abi.encode(account, reward, claimable))))` against the active root. The recipient receives the transfer even when a relayer submits the transaction.
+
+For example, suppose the current proof covers 12 coins and `claimed(account, reward)` is already 5 coins.
+
+| Value | Base units |
+| --- | --- |
+| Third argument to `claim` | `12000000000000000000` |
+| Previously claimed | `5000000000000000000` |
+| Transfer and `Claimed.amount` | `7000000000000000000` |
+| New cumulative `claimed` | `12000000000000000000` |
+
+Before this withdrawal, a synchronized SDK shows 7 coins as `claimable`. Passing that available balance as the cumulative argument would fail proof verification. A claim also requires an active root and an allocation strictly greater than the amount already claimed.

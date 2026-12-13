@@ -1,0 +1,28 @@
+# Play.Earn SDKs
+
+> Use the Web partner preview or the public Unity SDK with your assigned API URL and publishable test key. Keep secrets out of client code and prompts. Stop before any live operation.
+
+## Agent resources
+
+- [Play.Earn SDK skill](/docs/skills/playearn-sdk/SKILL.md): A reusable workflow for integrating and testing either SDK.
+- [Full documentation](/docs/llms-full.txt): All public guides and references in one Markdown file.
+
+## Documentation
+
+- [Play.Earn SDKs](/docs/llms/overview.md): Connect a web or Unity game, verify gameplay events in Studio and show players what they earned.
+- [Build with an agent](/docs/llms/agents.md): Give your agent one gameplay action to instrument, then verify one event together in Studio.
+- [Install the SDK skill](/docs/llms/agents/skill.md): Give your agent the Web and Unity integration steps for Test Capture, player sign-in and account linking.
+- [Web SDK guide](/docs/llms/web.md): Install the Web preview, send a target hit and add a player-controlled sign-in flow.
+- [Run a browser example](/docs/llms/web/example.md): Connect a test player and send a level-completion event from a plain browser page.
+- [Web API reference](/docs/llms/web/reference.md): Options, session methods, delivery results and player calls in the unpublished Web 0.1.0 development build.
+- [Unity SDK guide](/docs/llms/unity.md): Install the Unity SDK, verify an event in Play Mode and link a player from your own UI.
+- [Run a Unity scene example](/docs/llms/unity/example.md): Approve a test player, track a level completion and read points from a single MonoBehaviour.
+- [Unity API reference](/docs/llms/unity/reference.md): Initialization, asynchronous results, counters and errors in the Unity SDK.
+- [Set up your game](/docs/llms/integration.md): Verify one gameplay event in Studio, then check that a linked player earns the expected reward.
+- [Link a player](/docs/llms/integration/player-link.md): Set access in Studio, let players approve their account, verify the first reward and recover a lost session.
+- [Turn a game event into a quest](/docs/llms/integration/quests.md): Capture a bullseye, preview a Points quest in Studio and verify that a linked player earns 10 points exactly once.
+- [Test your integration before release](/docs/llms/integration/release-checklist.md): Verify sign-in, delivery and quest results in a Test build before switching to Live credentials.
+- [Troubleshooting](/docs/llms/integration/troubleshooting.md): Find where an event stopped between the SDK, Studio, quest evaluation and withdrawal.
+- [SDK reference](/docs/llms/reference.md): Follow a gameplay action from a client or game server to a player balance and an optional coin withdrawal.
+- [HTTP API](/docs/llms/reference/http.md): Request and response details for linked sessions, test capture, gameplay events, rewards and trusted game servers.
+- [Reward contracts](/docs/llms/reference/contracts.md): Understand the game token, payout distributor and difference between a cumulative allocation and a withdrawal.

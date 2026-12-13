@@ -1,0 +1,89 @@
+3:"$Sreact.fragment"
+4:"/docs/_next/static/chunks/1vyfn--1avdit.js"
+5:"/docs/_next/static/chunks/0n1gfca2mk_bt.js"
+6:"/docs/_next/static/chunks/1wlk63l61w8w5.js"
+7:"/docs/_next/static/chunks/1-n8i3rf3sk6p.js"
+8:"/docs/_next/static/chunks/0jg-9c02qpp7d.js"
+9:"/docs/_next/static/chunks/2v8f5g2culte8.js"
+a:"/docs/_next/static/chunks/3xedw-vkwc6mj.js"
+b:"/docs/_next/static/chunks/0dmu94ynn71ck.js"
+c:I[30357,["$4","$5","$6","$7","$8","$9","$a","$b"],"DocsPage"]
+d:I[30357,["$4","$5","$6","$7","$8","$9","$a","$b"],"DocsTitle"]
+e:I[30357,["$4","$5","$6","$7","$8","$9","$a","$b"],"DocsDescription"]
+f:I[55386,["$4","$5","$6","$7","$8","$9","$a","$b"],"AgentSetup"]
+10:I[30357,["$4","$5","$6","$7","$8","$9","$a","$b"],"DocsBody"]
+11:I[15572,["$4","$5","$6","$7","$8","$9","$a","$b"],"Heading"]
+12:I[12749,["$4","$5","$6","$7","$8","$9","$a","$b"],"default"]
+13:I[62199,["$4","$5","$6","$7","$8","$9","$a","$b"],"CodeBlock"]
+25:"ViewportBoundary"
+26:I[6410,["$4","$5","$6"],"$25"]
+27:"MetadataBoundary"
+28:I[6410,["$4","$5","$6"],"$27"]
+29:"$Sreact.suspense"
+24:X
+2:[["children",{"s":"__PAGE__","h":128,"d":{"r":["$","$3","c",{"children":[["$","$Lc",null,{"toc":[{"depth":2,"url":"#prepare-the-game","title":"Prepare the game"},{"depth":2,"url":"#give-the-agent-a-task","title":"Give the agent a task"},{"depth":3,"url":"#web-prompt","title":"Web prompt"},{"depth":3,"url":"#unity-prompt","title":"Unity prompt"},{"depth":2,"url":"#verify-one-capture","title":"Verify one capture"},{"depth":2,"url":"#resume-a-partial-run","title":"Resume a partial run"},{"depth":2,"url":"#optional-linked-test","title":"Optional linked test"}],"breadcrumb":{"includePage":true,"className":"docs-path"},"tableOfContent":{"footer":["$","nav",null,{"aria-label":"Agent resources","className":"docs-resources","children":[["$","strong",null,{"children":"Agent resources"}],["$","a",null,{"href":"/docs/skills/playearn-sdk/SKILL.md","children":"SDK skill"}],["$","a",null,{"href":"/docs/llms.txt","children":"Docs index"}],["$","a",null,{"href":"/docs/llms-full.txt","children":"Full context"}]]}]},"children":[["$","$Ld",null,{"children":"Build with an agent"}],["$","$Le",null,{"children":"Give your agent one gameplay action to instrument, then verify one event together in Studio."}],["$","$Lf",null,{"home":false}],["$","$L10",null,{"className":"agent-guide","children":[["$","p",null,{"children":["Start in ",["$","strong",null,{"children":"Test capture"}],". Your agent connects the SDK to an existing gameplay callback. You pair the game and check what reached Studio. Capture never credits a player."]}],"\n",["$","$L11",null,{"as":"h2","id":"prepare-the-game","children":"Prepare the game"}],"\n",["$","ol",null,{"children":["\n",["$","li",null,{"children":[["$","strong",null,{"children":"Get the SDK."}]," Follow the install steps in the ",["$","$L12",null,{"href":"/web/","children":"Web guide"}]," or ",["$","$L12",null,{"href":"/unity/","children":"Unity guide"}],". Ask your Play.Earn contact for your assigned HTTPS API base URL and the Web preview archive if applicable."]}],"\n",["$","li",null,{"children":[["$","strong",null,{"children":"Choose the channel."}]," In Studio, open your game, select ",["$","strong",null,{"children":"Test"}],", then open ",["$","strong",null,{"children":"Keys"}],". Put the channel's publishable key (",["$","code",null,{"children":"pe_pk_test_..."}],") and assigned URL in local client settings. Tell the agent where to read those two settings. Keep passwords, secret keys, session tokens and whole environment files out of chat."]}],"\n",["$","li",null,{"children":[["$","strong",null,{"children":"Pick one action."}]," Choose something you can trigger once, such as a bullseye. Agree on the event name and property types. For example, ",["$","code",null,{"children":"target.hit"}]," carries ",["$","code",null,{"children":"zone"}]," as text and ",["$","code",null,{"children":"hits"}]," as a number."]}],"\n"]}],"\n",["$","p",null,{"children":["Before adapting the examples to a real callback, your agent can run the ",["$","$L12",null,{"href":"/web/example/","children":"browser example"}]," or ",["$","$L12",null,{"href":"/unity/example/","children":"Unity scene example"}]," against the Test channel."]}],"\n",["$","$L11",null,{"as":"h2","id":"give-the-agent-a-task","children":"Give the agent a task"}],"\n",["$","p",null,{"children":["Open the game project in your coding agent. ",["$","$L12",null,{"href":"/agents/skill/","children":"Install the skill"}]," or attach ",["$","a",null,{"href":"/docs/skills/playearn-sdk/SKILL.md","children":"SKILL.md"}]," and the ",["$","a",null,{"href":"/docs/llms-full.txt","children":"full Markdown context"}],". For a smaller context, use the ",["$","a",null,{"href":"/docs/llms.txt","children":"page index"}]," to select the relevant guide and API reference. Copy one prompt and adapt the example action to your game."]}],"\n",["$","$L11",null,{"as":"h3","id":"web-prompt","children":"Web prompt"}],"\n",["$","$L13",null,{"className":"shiki shiki-themes github-light github-dark","style":{"--shiki-light":"#24292e","--shiki-dark":"#e1e4e8","--shiki-light-bg":"#fff","--shiki-dark-bg":"#24292e"},"tabIndex":"0","icon":"<svg viewBox=\"0 0 24 24\"><path d=\"M 6,1 C 4.354992,1 3,2.354992 3,4 v 16 c 0,1.645008 1.354992,3 3,3 h 12 c 1.645008,0 3,-1.354992 3,-3 V 8 7 A 1.0001,1.0001 0 0 0 20.707031,6.2929687 l -5,-5 A 1.0001,1.0001 0 0 0 15,1 h -1 z m 0,2 h 7 v 3 c 0,1.645008 1.354992,3 3,3 h 3 v 11 c 0,0.564129 -0.435871,1 -1,1 H 6 C 5.4358712,21 5,20.564129 5,20 V 4 C 5,3.4358712 5.4358712,3 6,3 Z M 15,3.4140625 18.585937,7 H 16 C 15.435871,7 15,6.5641288 15,6 Z\" fill=\"currentColor\" /></svg>","children":"$L14"}],"\n","$L15","\n","$L16","\n","$L17","\n","$L18","\n","$L19","\n","$L1a","\n","$L1b","\n","$L1c","\n","$L1d","\n","$L1e","\n","$L1f"]}]]}],["$L20","$L21"],"$L22"]}],"p":"$@23","v":null,"s":"$24"}}]]
+1:[["children",{"s":{"n":"slug","t":"oc","k":"agents","s":["llms","llms-full.txt","llms.txt","search.json","skills"]},"h":131104,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":262224,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L26",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L28",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$29",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Build with an agent | Play.Earn Docs"}],["$","meta","1",{"name":"description","content":"Give your agent one gameplay action to instrument, then verify one event together in Studio."}]]}]}],null]}],null]}],"p":"$@2a","v":null,"s":"$24"}},"u":"$@2b","b":"IlfNA_SGEZQCkLDN5DFeo"}
+2c:I[62199,["$4","$5","$6","$7","$8","$9","$a","$b"],"Pre"]
+2f:I[6410,["$4","$5","$6"],"OutletBoundary"]
+2d:T7fb,<span class="line"><span>Connect one real gameplay action to Play.Earn Test capture in this Web game.</span></span>
+<span class="line"><span>Read /docs/skills/playearn-sdk/SKILL.md and the Web Markdown in /docs/llms-full.txt</span></span>
+<span class="line"><span>from the supplied docs or attachments. Follow project instructions.</span></span>
+<span class="line"><span>Check git status and the current diff. Preserve unrelated work.</span></span>
+<span class="line"><span>Find the package manager, startup code and actual hit callback.</span></span>
+<span class="line"><span>Use the supplied @playearn/web archive or build it from the provided</span></span>
+<span class="line"><span>checkout. Check for capture support. Use only the assigned apiBaseUrl</span></span>
+<span class="line"><span>and Test publishableKey from local settings.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Start one PlayEarn client with mode &quot;capture&quot;. Add a test-only field</span></span>
+<span class="line"><span>where I can enter the one-use code. Clear the field after use. Await sdk.startTestCapture(code).</span></span>
+<span class="line"><span>On one real hit, await sdk.track(&quot;target.hit&quot;, { zone, hits: 1 })</span></span>
+<span class="line"><span>with the actual zone string. Await sdk.flush() and show the result.</span></span>
+<span class="line"><span>Keep gameplay working if pairing fails. Check Studio before any retry.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Run the project checks and exercise the game in a browser if available.</span></span>
+<span class="line"><span>Tell me when to pair locally and how to trigger one hit. Report changed</span></span>
+<span class="line"><span>files, checks, observed results and any pending Studio verification.</span></span>
+<span class="line"><span>Ask only for real blockers. Never request or paste secrets, log codes,</span></span>
+<span class="line"><span>use Live settings, commit, publish or deploy.</span></span>14:["$","$L2c",null,{"children":["$","code",null,{"dangerouslySetInnerHTML":{"__html":"$2d"}}]}]
+15:["$","$L11",null,{"as":"h3","id":"unity-prompt","children":"Unity prompt"}]
+2e:T8a7,<span class="line"><span>Connect one gameplay action to Play.Earn Test capture in this Unity game.</span></span>
+<span class="line"><span>Read /docs/skills/playearn-sdk/SKILL.md and the Unity Markdown in /docs/llms-full.txt</span></span>
+<span class="line"><span>from the supplied docs or attachments. Follow project instructions.</span></span>
+<span class="line"><span>Check git status and the diff. Preserve unrelated scripts and scene edits.</span></span>
+<span class="line"><span>Find the startup scene, assembly references and actual hit callback.</span></span>
+<span class="line"><span>Install com.playearn.sdk from the tagged Git URL in the Unity guide or</span></span>
+<span class="line"><span>use its release archive. Check for capture support. Edit only outside Play Mode.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Call PlayEarn.Init once with the Test publishable key, assigned ApiUrl</span></span>
+<span class="line"><span>and Mode = PlayEarnMode.Capture. Give me a test-only runtime code field.</span></span>
+<span class="line"><span>Await PlayEarn.StartTestCapture(code), clear the field and proceed</span></span>
+<span class="line"><span>only on null.</span></span>
+<span class="line"><span>On one real hit call PlayEarn.Track(&quot;target.hit&quot;, properties) with the</span></span>
+<span class="line"><span>actual zone string and numeric hits of 1. Check for a non-null event ID.</span></span>
+<span class="line"><span>Await PlayEarn.Flush(), check its error and compare PlayEarn.Stats.Accepted</span></span>
+<span class="line"><span>before and after the hit. Keep gameplay working if pairing fails.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Check compilation and run in Play Mode if available. Tell me when to</span></span>
+<span class="line"><span>pair locally and how to trigger one hit. Report changed files, checks,</span></span>
+<span class="line"><span>observed results and any pending Studio verification. Ask only for real</span></span>
+<span class="line"><span>blockers. Never request or paste secrets, log codes, use Live settings,</span></span>
+<span class="line"><span>commit, publish or deploy.</span></span>16:["$","$L13",null,{"className":"shiki shiki-themes github-light github-dark","style":{"--shiki-light":"#24292e","--shiki-dark":"#e1e4e8","--shiki-light-bg":"#fff","--shiki-dark-bg":"#24292e"},"tabIndex":"0","icon":"<svg viewBox=\"0 0 24 24\"><path d=\"M 6,1 C 4.354992,1 3,2.354992 3,4 v 16 c 0,1.645008 1.354992,3 3,3 h 12 c 1.645008,0 3,-1.354992 3,-3 V 8 7 A 1.0001,1.0001 0 0 0 20.707031,6.2929687 l -5,-5 A 1.0001,1.0001 0 0 0 15,1 h -1 z m 0,2 h 7 v 3 c 0,1.645008 1.354992,3 3,3 h 3 v 11 c 0,0.564129 -0.435871,1 -1,1 H 6 C 5.4358712,21 5,20.564129 5,20 V 4 C 5,3.4358712 5.4358712,3 6,3 Z M 15,3.4140625 18.585937,7 H 16 C 15.435871,7 15,6.5641288 15,6 Z\" fill=\"currentColor\" /></svg>","children":["$","$L2c",null,{"children":["$","code",null,{"dangerouslySetInnerHTML":{"__html":"$2e"}}]}]}]
+17:["$","$L11",null,{"as":"h2","id":"verify-one-capture","children":"Verify one capture"}]
+18:["$","ol",null,{"children":["\n",["$","li",null,{"children":["When the game is ready, open ",["$","strong",null,{"children":"Events → Test capture"}]," in Studio. Select the same Test channel and choose ",["$","strong",null,{"children":"Start capture"}],". Enter the one-use code directly in the running game. Keep it out of the prompt and project files."]}],"\n",["$","li",null,{"children":["Wait for pairing. Hit the bullseye once. Look for ",["$","code",null,{"children":"accepted"}]," on Web or an increase of one in Unity's accepted count."]}],"\n",["$","li",null,{"children":["Expand the single ",["$","code",null,{"children":"target.hit"}]," row in Studio. Check ",["$","strong",null,{"children":"Accepted · Test"}],", ",["$","code",null,{"children":"\"zone\": \"bullseye\""}]," and ",["$","code",null,{"children":"\"hits\": 1"}],". A quoted ",["$","code",null,{"children":"\"1\""}]," would be a string. Share only the result with your agent."]}],"\n",["$","li",null,{"children":["After flushing and checking the row, end local capture and choose ",["$","strong",null,{"children":"Stop capture"}]," in Studio. Stopping local capture discards queued events."]}],"\n"]}]
+19:["$","$L11",null,{"as":"h2","id":"resume-a-partial-run","children":"Resume a partial run"}]
+1a:["$","p",null,{"children":"Give the next session the changed paths, last successful step, SDK version and redacted error, if any. Have it inspect the current diff before continuing."}]
+1b:["$","ul",null,{"children":["\n",["$","li",null,{"children":[["$","strong",null,{"children":"No pairing."}]," Check the assigned URL, Test channel and capture mode. For an expired or used code, start a fresh run and enter the new code in the game."]}],"\n",["$","li",null,{"children":[["$","strong",null,{"children":"Empty flush or missing row."}]," Resume the Studio stream and clear filters. An automatic Web flush may have sent the event already. Check the run before triggering another hit."]}],"\n",["$","li",null,{"children":[["$","strong",null,{"children":"Two rows for one hit."}]," Check for duplicate callback subscriptions or clients. Retest once in a clean run."]}],"\n"]}]
+1c:["$","p",null,{"children":["Use ",["$","$L12",null,{"href":"/integration/troubleshooting/","children":"Troubleshooting"}]," to follow a rejection or a connection failure."]}]
+1d:["$","$L11",null,{"as":"h2","id":"optional-linked-test","children":"Optional linked test"}]
+1e:["$","p",null,{"children":["To check earning, use a fresh session in linked mode with the same ",["$","strong",null,{"children":"Test"}]," key. Choose a test quest that accepts SDK events. The player approves sign-in directly on Play.Earn. Read the starting balance, repeat the action after approval and flush. Under ",["$","strong",null,{"children":"Events → Live"}],", keep ",["$","strong",null,{"children":"Test"}]," selected. Check the quest result and refresh rewards after processing. ",["$","$L12",null,{"href":"/integration/#verify-the-reward","children":"Verify the reward"}]," walks through a points example."]}]
+1f:["$","p",null,{"children":"Stop at Test. Review the diff and exclude pairing controls and debug output from release builds. The game owner handles launch approval, channel settings, budgets and deployment separately."}]
+20:["$","script","script-0",{"src":"/docs/_next/static/chunks/3xedw-vkwc6mj.js","async":true}]
+21:["$","script","script-1",{"src":"/docs/_next/static/chunks/0dmu94ynn71ck.js","async":true}]
+22:["$","$L2f",null,{"children":["$","$29",null,{"name":"Next.MetadataOutlet","children":"$@30"}]}]
+2b:true
+30:null
+24:300
+24:C
+2a:"$undefined"
+23:"$undefined"

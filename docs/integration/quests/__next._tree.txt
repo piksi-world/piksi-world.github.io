@@ -1,0 +1,5 @@
+:HL["/docs/_next/static/chunks/2zpdwsy11aaue.css","style"]
+:HC["/",""]
+2:[["children",{"s":"__PAGE__","h":128}]]
+1:[["children",{"s":{"n":"slug","t":"oc","k":"integration/quests","s":["llms","llms-full.txt","llms.txt","search.json","skills"]},"h":131104,"c":"$Q2"}]]
+0:{"b":"IlfNA_SGEZQCkLDN5DFeo","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}

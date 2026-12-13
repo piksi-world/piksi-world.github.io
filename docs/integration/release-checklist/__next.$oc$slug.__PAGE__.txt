@@ -1,0 +1,38 @@
+3:"$Sreact.fragment"
+4:"/docs/_next/static/chunks/1vyfn--1avdit.js"
+5:"/docs/_next/static/chunks/0n1gfca2mk_bt.js"
+6:"/docs/_next/static/chunks/1wlk63l61w8w5.js"
+7:"/docs/_next/static/chunks/1-n8i3rf3sk6p.js"
+8:"/docs/_next/static/chunks/0jg-9c02qpp7d.js"
+9:"/docs/_next/static/chunks/2v8f5g2culte8.js"
+a:"/docs/_next/static/chunks/3xedw-vkwc6mj.js"
+b:"/docs/_next/static/chunks/0dmu94ynn71ck.js"
+c:I[30357,["$4","$5","$6","$7","$8","$9","$a","$b"],"DocsPage"]
+d:I[30357,["$4","$5","$6","$7","$8","$9","$a","$b"],"DocsTitle"]
+e:I[30357,["$4","$5","$6","$7","$8","$9","$a","$b"],"DocsDescription"]
+f:I[30357,["$4","$5","$6","$7","$8","$9","$a","$b"],"DocsBody"]
+10:I[15572,["$4","$5","$6","$7","$8","$9","$a","$b"],"Heading"]
+11:I[12749,["$4","$5","$6","$7","$8","$9","$a","$b"],"default"]
+1b:"ViewportBoundary"
+1c:I[6410,["$4","$5","$6"],"$1b"]
+1d:"MetadataBoundary"
+1e:I[6410,["$4","$5","$6"],"$1d"]
+1f:"$Sreact.suspense"
+1a:X
+2:[["children",{"s":"__PAGE__","h":128,"d":{"r":["$","$3","c",{"children":[["$","$Lc",null,{"toc":[{"depth":2,"url":"#test-one-event-and-one-reward","title":"Test one event and one reward"},{"depth":2,"url":"#review-the-live-configuration","title":"Review the Live configuration"}],"breadcrumb":{"includePage":true,"className":"docs-path"},"tableOfContent":{"footer":["$","nav",null,{"aria-label":"Agent resources","className":"docs-resources","children":[["$","strong",null,{"children":"Agent resources"}],["$","a",null,{"href":"/docs/skills/playearn-sdk/SKILL.md","children":"SDK skill"}],["$","a",null,{"href":"/docs/llms.txt","children":"Docs index"}],["$","a",null,{"href":"/docs/llms-full.txt","children":"Full context"}]]}]},"children":[["$","$Ld",null,{"children":"Test your integration before release"}],["$","$Le",null,{"children":"Verify sign-in, delivery and quest results in a Test build before switching to Live credentials."}],false,["$","$Lf",null,{"children":[["$","p",null,{"children":"Run these checks on every target you ship. Use a Test build with the same event callbacks as your release build. Keep Test and Live keys in separate build settings."}],"\n",["$","$L10",null,{"as":"h2","id":"test-one-event-and-one-reward","children":"Test one event and one reward"}],"\n",["$","p",null,{"children":["Use the ",["$","$L11",null,{"href":"/web/example/","children":"browser example"}]," or ",["$","$L11",null,{"href":"/unity/example/","children":"Unity scene example"}]," to check the SDK on its own. Then repeat the checks using a real action in your game."]}],"\n",["$","div",null,{"className":"relative overflow-auto prose-no-margin my-6","tabIndex":0,"children":["$","table",null,{"children":[["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"children":"Check"}],["$","th",null,{"children":"What you should observe"}]]}]}],["$","tbody",null,{"children":[["$","tr",null,{"children":[["$","td",null,{"children":"Pair a capture, perform the action once and flush"}],["$","td",null,{"children":["One ",["$","strong",null,{"children":"Accepted · Test"}]," row with the expected event name and property types. The capture leaves quest progress and balances unchanged."]}]]}],["$","tr",null,{"children":[["$","td",null,{"children":"Perform the action before linking"}],["$","td",null,{"children":"Local gameplay continues and the action earns nothing. After linking, perform it again to send a fresh event."}]]}],["$","tr",null,{"children":[["$","td",null,{"children":"Approve from a Test account, then try a decline or let a code expire"}],["$","td",null,{"children":"Approval gives the game a verified player ID after polling. Decline and expiry leave earning unavailable and allow a fresh attempt. In invite-only mode, check an invited and an uninvited email."}]]}],["$","tr",null,{"children":[["$","td",null,{"children":"Trigger the action with a linked player"}],["$","td",null,{"children":["Studio shows the event in ",["$","strong",null,{"children":"Events → Live"}]," with ",["$","strong",null,{"children":"Test"}]," selected. Inspect quest evaluation and refresh the player's balance after processing."]}]]}],["$","tr",null,{"children":[["$","td",null,{"children":"Repeat the action and reconnect after a brief network outage"}],["$","td",null,{"children":"A new action can be evaluated against the configured cap. Let the SDK retry an unsent batch with its original event IDs. Keep a record of the expected award and compare the balance."}]]}],["$","tr",null,{"children":[["$","td",null,{"children":"Sign out and approve a different account"}],["$","td",null,{"children":"The next tracked action belongs to the newly verified player. Queued events from the earlier account cannot be delivered under the new one."}]]}]]}]]}]}],"\n",["$","p",null,{"children":["If any result differs, follow ",["$","$L11",null,{"href":"/integration/troubleshooting/","children":"Troubleshooting"}]," before changing your build settings."]}],"\n",["$","$L10",null,{"as":"h2","id":"review-the-live-configuration","children":"Review the Live configuration"}],"\n",["$","ul",null,{"children":["\n","$L12","\n","$L13","\n","$L14","\n","$L15","\n"]}]]}]]}],["$L16","$L17"],"$L18"]}],"p":"$@19","v":null,"s":"$1a"}}]]
+1:[["children",{"s":{"n":"slug","t":"oc","k":"integration/release-checklist","s":["llms","llms-full.txt","llms.txt","search.json","skills"]},"h":131104,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":262224,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L1c",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1e",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1f",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Test your integration before release | Play.Earn Docs"}],["$","meta","1",{"name":"description","content":"Verify sign-in, delivery and quest results in a Test build before switching to Live credentials."}]]}]}],null]}],null]}],"p":"$@20","v":null,"s":"$1a"}},"u":"$@21","b":"IlfNA_SGEZQCkLDN5DFeo"}
+22:I[6410,["$4","$5","$6"],"OutletBoundary"]
+12:["$","li",null,{"children":["Confirm the Live publishable key belongs to this game and channel. Use the assigned HTTPS API base URL. Check invitation settings under ",["$","strong",null,{"children":"Players"}],"."]}]
+13:["$","li",null,{"children":["Review each enabled quest's event name, property types, player limit, reward and total budget. Live Coin rewards require trusted events from your game backend. Keep the secret key on that backend. ",["$","$L11",null,{"href":"/reference/http/#game-backend-only","children":"Trusted event API"}]]}]
+14:["$","li",null,{"children":"Remove the test pairing UI and turn off payload logging. Keep the sign-in control wherever it fits your game. For hosted browser games and Unity WebGL, test from the actual game origin and check the browser's network and content security policy."}]
+15:["$","li",null,{"children":["Confirm that the UI distinguishes earned coins from claimable coins. If the game spends points, verify that a purchase retry uses the original idempotency key. ",["$","$L11",null,{"href":"/reference/","children":"Reward and spending reference"}]]}]
+16:["$","script","script-0",{"src":"/docs/_next/static/chunks/3xedw-vkwc6mj.js","async":true}]
+17:["$","script","script-1",{"src":"/docs/_next/static/chunks/0dmu94ynn71ck.js","async":true}]
+18:["$","$L22",null,{"children":["$","$1f",null,{"name":"Next.MetadataOutlet","children":"$@23"}]}]
+21:true
+23:null
+1a:300
+1a:C
+20:"$undefined"
+19:"$undefined"
